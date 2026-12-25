@@ -49,7 +49,7 @@ export const interiorPages = {
     slug: "house-cleaning",
     service: "House Cleaning",
     metadata: buildMetadata({
-      title: "House Cleaning in Raleigh, Cary & Apex NC | Deep Cleaning",
+      title: "Deep House Cleaning in Raleigh, Cary & Apex",
       description:
         "Deep house cleaning in Raleigh, Cary, Apex and Holly Springs. Move-out cleans and add-ons, and you don't pay until you're happy. Request a free quote.",
       path: "/house-cleaning",
@@ -140,7 +140,7 @@ export const interiorPages = {
     slug: "interior-painting",
     service: "Interior Painting",
     metadata: buildMetadata({
-      title: "Interior Painting in Raleigh, Cary & Apex NC | Accent Walls in One Day",
+      title: "Interior Painting in Raleigh, Cary & Apex",
       description:
         "Interior painters in Raleigh, Cary, Apex and Holly Springs. Accent walls and bathrooms in one day, plus full rooms and whole homes. Free color walkthrough.",
       path: "/interior-painting",
@@ -211,9 +211,9 @@ export const interiorPages = {
     slug: "staining",
     service: "Staining",
     metadata: buildMetadata({
-      title: "Deck, Fence & Front Door Staining in Raleigh, Cary & Apex NC",
+      title: "Deck, Fence & Door Staining in Raleigh NC",
       description:
-        "Deck staining, fence staining and front door refinishing in Raleigh, Cary, Apex and Holly Springs. Cleaned, prepped and stained in one booking. Free estimate.",
+        "Deck staining, fence staining and front door refinishing in Raleigh, Cary, Apex and Holly Springs. Cleaned, prepped and stained in one booking.",
       path: "/staining",
       keywords: [
         "deck staining Raleigh NC", "fence staining Raleigh", "front door refinishing Raleigh",
@@ -287,7 +287,7 @@ export const interiorPages = {
     slug: "junk-removal",
     service: "Junk Removal",
     metadata: buildMetadata({
-      title: "Junk Removal in Raleigh, Cary & Apex NC | Free Photo Quote",
+      title: "Junk Removal in Raleigh, Cary & Apex NC",
       description:
         "Junk removal in Raleigh, Cary, Apex and Holly Springs. Furniture, garage and move-out cleanouts, all lifting included, swept clean when we leave.",
       path: "/junk-removal",
@@ -363,7 +363,7 @@ export const interiorPages = {
     slug: "window-replacement",
     service: "Window Replacement",
     metadata: buildMetadata({
-      title: "Window Replacement in Raleigh, Cary & Apex NC | Free Draft Check",
+      title: "Window Replacement in Raleigh, Cary & Apex",
       description:
         "Replacement windows installed in Raleigh, Cary, Apex and Holly Springs. A free in-home draft check and a written quote before you commit.",
       path: "/window-replacement",
