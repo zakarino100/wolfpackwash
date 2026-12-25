@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
   compress: true,
   async redirects() {
     return [
+      // Meta lead forms use this legacy privacy URL.
+      { source: "/privacy", destination: "/privacy-policy", permanent: true },
       // Legacy WordPress numeric post IDs → home
       { source: "/:id(\\d+)", destination: "/", permanent: true },
       // Old blog posts → blog

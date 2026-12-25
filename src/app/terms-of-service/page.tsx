@@ -115,10 +115,16 @@ export default function TermsOfServicePage() {
             </p>
           </div>
 
-          <div>
+          <div id="lighting-sms-consent">
             <h2 className="text-lg font-semibold text-white">9. SMS Communications</h2>
             <p className="mt-3">
-              By providing your phone number and submitting a quote request, you consent to receive SMS messages from {COMPANY}
+              For the lighting form: Requesting a lighting estimate or entering your phone number does not sign you up for texts. Estimate texts and marketing texts each require a separate opt-in.
+            </p>
+            <p className="mt-3">
+              You can request a free lighting estimate without opting into texts. The optional estimate text preference applies only to the requested estimate and related scheduling. It does not sign you up for marketing texts. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help.
+            </p>
+            <p className="mt-3">
+              For quote requests other than lighting, providing your phone number and submitting a quote request means you consent to receive SMS messages from {COMPANY}
               regarding your service inquiry, appointment scheduling, confirmations, and follow-up.
               You may opt out at any time by replying <strong className="text-white">STOP</strong>. Message and data rates may apply.
             </p>
