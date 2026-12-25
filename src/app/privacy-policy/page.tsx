@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://wolfpackwashnc.com/privacy-policy" },
 };
 
-const LAST_UPDATED = "April 19, 2026";
+const LAST_UPDATED = "December 2, 2026";
 const COMPANY = "Wolf Pack Wash";
 const DOMAIN = "wolfpackwashnc.com";
 const EMAIL = "info@wolfpackwashnc.com";
@@ -31,7 +31,7 @@ export default function PrivacyPolicyPage() {
               {COMPANY} (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) operates the website{" "}
               <a href={`https://${DOMAIN}`} className="text-amber-300 hover:text-amber-200 underline underline-offset-2">{DOMAIN}</a>{" "}
               and provides exterior cleaning services across Raleigh, Cary, Apex, Holly Springs, and the broader Triangle area of North Carolina.
-              This Privacy Policy explains how we collect, use, and protect your personal information when you visit our site or request a quote.
+              This Privacy Policy explains how we collect, use, and protect your personal information when you visit our website, request a quote, or submit one of our forms on Facebook or Instagram.
             </p>
           </div>
 
@@ -44,6 +44,12 @@ export default function PrivacyPolicyPage() {
               <li><strong className="text-white">Service preferences</strong> — services requested, frequency, and notes</li>
               <li><strong className="text-white">Communication records</strong> — messages or calls made through our site or phone number</li>
             </ul>
+            <p className="mt-3">
+              When you submit a {COMPANY} Instant Form on Facebook or Instagram, Meta sends us the information you choose to submit,
+              such as contact details, service or property details, form answers, and any selection you make about receiving text messages.
+              We use this information to identify and respond to the service or offer you asked about. Meta handles your use of its
+              platforms under its <a className="underline" href="https://www.facebook.com/privacy/policy/">privacy policy</a>.
+            </p>
             <p className="mt-4">We also automatically collect certain technical data when you visit our site:</p>
             <ul className="mt-3 space-y-2 pl-5 list-disc">
               <li>IP address and browser type</li>
@@ -65,10 +71,21 @@ export default function PrivacyPolicyPage() {
             </ul>
           </div>
 
-          <div>
+          <div id="lighting-sms-consent">
             <h2 className="text-lg font-semibold text-white">4. SMS / Text Message Communications</h2>
             <p className="mt-3">
-              By submitting a quote request or providing your phone number on our website, you consent to receive SMS messages from {COMPANY}
+              The lighting form offers separate, optional choices for estimate texts and marketing texts. You can request a free
+              estimate without selecting either option. Choosing estimate texts lets {COMPANY} text you about the requested estimate
+              and related scheduling; it does not authorize marketing texts.
+            </p>
+            <p className="mt-3">
+              If you agree to text follow-up in one of our Facebook or Instagram Instant Forms, {COMPANY} may text you about the service
+              or offer you requested, including next steps and scheduling, as described on that form. We send recurring promotional
+              texts about offers and services, which may be automated, only if you separately opt in to marketing texts. Providing your
+              number or submitting a form alone does not authorize marketing texts. Consent is not a condition of purchase.
+            </p>
+            <p className="mt-3">
+              For forms other than the lighting form, submitting a quote request or providing your phone number on our website means you consent to receive SMS messages from {COMPANY}
               related to your service inquiry, appointment scheduling, and follow-up communications.
             </p>
             <p className="mt-3">
@@ -76,8 +93,9 @@ export default function PrivacyPolicyPage() {
               any text message from us. For help, reply <strong className="text-white">HELP</strong> or contact us directly at {PHONE}.
             </p>
             <p className="mt-3">
-              We do not sell or share your phone number with third parties for their own marketing purposes.
-              Your mobile number will only be used to communicate with you about your service inquiry or active job.
+              We do not sell or share mobile numbers or SMS opt-in information with third parties or affiliates for their own
+              marketing or promotional purposes. Our service providers may process this information only to provide services on our
+              behalf, such as delivering texts or supporting customer service.
             </p>
           </div>
 
@@ -97,8 +115,21 @@ export default function PrivacyPolicyPage() {
               You can control cookie settings through your browser. Disabling cookies may affect some functionality of the site.
             </p>
             <p className="mt-3">
-              We may use Meta Pixel (Facebook), Google Analytics, or similar tools to measure the effectiveness of our advertising campaigns.
-              These tools may collect anonymized usage data. Their use is governed by Meta&rsquo;s and Google&rsquo;s respective privacy policies.
+              If you choose <strong>Allow ad measurement</strong> under <strong>Privacy choices</strong>, we use Meta Pixel on eligible public pages to measure how our ads perform. Meta may receive information about page visits and completed online estimate requests, such as the public page visited, browser and connection information, advertising click or cookie identifiers, and a non-contact event reference used to avoid counting an estimate twice.
+            </p>
+            <p className="mt-3">
+              This separate website measurement feature is not designed to send your contact details, property address, photos, form answers, or private preview links to Meta. Facebook and Instagram Instant Forms are described in Section 2. Meta handles the information it receives under its own <a className="underline" href="https://www.facebook.com/privacy/policy/">privacy policy</a>.
+            </p>
+            <p className="mt-3">
+              Separately from the optional website Pixel, we may use Meta&rsquo;s Conversions API to measure Instant Form ads
+              by sending Meta a lead event, an event reference, and, when available, hashed versions of the submitted phone
+              number and email address and of an internal lead identifier. This measurement is separate from text-message consent.
+            </p>
+            <p className="mt-3">
+              You can leave ad measurement off or change your choice under <strong>Privacy choices</strong> on eligible public pages. We respect supported Global Privacy Control and Do Not Track browser signals for this feature. Your choice does not affect your ability to request an estimate or your text message preferences.
+            </p>
+            <p className="mt-3">
+              We may use other tools, such as Google Analytics, to understand website usage. Where used, those tools also have their own privacy policies.
             </p>
           </div>
 
