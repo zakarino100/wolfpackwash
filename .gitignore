@@ -39,6 +39,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# local scale-test posts, never publish
-/content/blog/zz-sample-*.mdx

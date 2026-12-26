@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
@@ -13,15 +14,11 @@ import { FunnelProvider } from "@/components/funnel/funnel-context";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
-  display: "swap",
-  preload: false,
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-  display: "swap",
-  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -52,9 +49,9 @@ export const metadata: Metadata = {
     "permanent lighting Raleigh NC",
   ],
   icons: {
-    icon: [{ url: "/logos/wpw-touch.png", type: "image/png" }],
-    shortcut: ["/logos/wpw-touch.png"],
-    apple: [{ url: "/logos/wpw-touch.png" }],
+    icon: [{ url: "/logos/wpw-emblem.png", type: "image/png" }],
+    shortcut: ["/logos/wpw-emblem.png"],
+    apple: [{ url: "/logos/wpw-emblem.png" }],
   },
   openGraph: {
     title: "Wolf Pack Wash | The Triangle's Best Softwash & Home Services",
@@ -108,6 +105,10 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <head>
         <ThemeNoFlashScript />
+        {process.env.WPW_META_PIXEL_ENABLED !== "0" && <>
+          <link rel="stylesheet" href="/tracking/wpw-meta-pixel.5263aef7e1df.css" />
+          <Script src="/tracking/wpw-meta-pixel.da4aea6aa6cd.js" strategy="beforeInteractive" />
+        </>}
       </head>
       <body className="min-h-full">
         <ThemeProvider />
