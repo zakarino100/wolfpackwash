@@ -10,6 +10,13 @@ export const serviceOptions = [
   "Holiday Lights",
   "Permanent Lighting",
   "Exterior Care Plan",
+  "Exterior Painting",
+  "House Cleaning",
+  "Interior Painting",
+  "Staining",
+  "Junk Removal",
+  "Window Replacement",
+  "Something else",
 ] as const;
 
 export const frequencyOptions = [
