@@ -153,7 +153,7 @@ export function ServicePickerModal() {
           transition={{ duration: 0.2 }}
           aria-modal="true"
           role="dialog"
-          aria-label="Select your service"
+          aria-label="How can we help?"
         >
           <div
             className="absolute inset-0 bg-black/70 backdrop-blur-sm"
@@ -186,7 +186,7 @@ export function ServicePickerModal() {
               </div>
 
               <h2 className="mt-2 text-xl font-semibold text-[var(--ink-strong)]">
-                {status === "success" ? "You're all set" : "Select your service"}
+                {status === "success" ? "You're all set" : "How can we help?"}
               </h2>
 
               {/* Progress bar */}
@@ -230,7 +230,7 @@ export function ServicePickerModal() {
                     {step === 0 && (
                       <div>
                         <p className="mb-3 text-sm text-[var(--ink-muted)]">
-                          Pick everything you want cleaned. Bundle more and we sharpen the price.
+                          Pick the service you need. You can choose more than one.
                         </p>
                         <div className="grid grid-cols-2 gap-2">
                           {serviceOptions.map((service) => {
