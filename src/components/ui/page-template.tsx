@@ -23,7 +23,7 @@ export function PageTemplate({
         <>
           <img
             src={image}
-            alt=""
+            alt={`${eyebrow}, Raleigh NC`}
             className="absolute inset-0 h-full w-full object-cover opacity-90"
           />
           {/* Legibility scrim: darker at the left/bottom where the text sits, clearing toward the top-right so the hero photo stays visible. */}

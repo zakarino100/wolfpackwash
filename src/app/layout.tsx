@@ -28,26 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Wolf Pack Wash",
   },
   description:
-    "Wolf Pack Wash is the Triangle's trusted exterior cleaning company. House washing, soft washing, window cleaning, gutter cleaning, concrete, driveway, deck, fence, sidewalk pressure washing, holiday lights, and permanent lighting in Raleigh, Cary, Apex, Holly Springs, and Wake County NC. Same-day quotes.",
-  keywords: [
-    "Wolf Pack Wash",
-    "softwash Raleigh NC",
-    "house washing Raleigh NC",
-    "soft washing Raleigh",
-    "pressure washing Raleigh NC",
-    "exterior cleaning Raleigh",
-    "window cleaning Raleigh NC",
-    "gutter cleaning Raleigh NC",
-    "pressure washing Cary NC",
-    "pressure washing Apex NC",
-    "pressure washing Holly Springs NC",
-    "Wake County exterior cleaning",
-    "Triangle NC pressure washing",
-    "driveway pressure washing Raleigh",
-    "deck cleaning Raleigh NC",
-    "holiday light installation Raleigh NC",
-    "permanent lighting Raleigh NC",
-  ],
+    "House washing, soft washing, windows, gutters, concrete and lighting in Raleigh, Cary, Apex and Holly Springs NC. Request your free quote today.",
   icons: {
     icon: [{ url: "/logos/wpw-emblem.png", type: "image/png" }],
     shortcut: ["/logos/wpw-emblem.png"],
@@ -90,9 +71,6 @@ export const metadata: Metadata = {
   },
   verification: {
     google: "",
-  },
-  alternates: {
-    canonical: "https://wolfpackwashnc.com",
   },
 };
 

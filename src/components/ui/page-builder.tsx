@@ -4,8 +4,16 @@ import { CtaBand } from "@/components/sections/content-sections";
 import { QuoteCta } from "@/components/funnel/quote-cta";
 import { Reveal } from "@/components/ui/reveal";
 import { JsonLd } from "@/components/seo/json-ld";
-import { buildFaqJsonLd } from "@/lib/site/seo";
+import { buildFaqJsonLd, buildServiceJsonLd } from "@/lib/site/seo";
 import { siteConfig } from "@/lib/site/config";
+
+/** Pages that sell one service get Service schema; hub, about and contact pages do not. */
+const servicePaths = new Set([
+  "/house-washing", "/soft-washing", "/window-cleaning", "/gutter-cleaning", "/roof-washing",
+  "/concrete-pressure-washing", "/driveway-pressure-washing", "/deck-pressure-washing",
+  "/fence-pressure-washing", "/sidewalk-pressure-washing", "/fence-deck-cleaning",
+  "/exterior-painting", "/holiday-lights-installation", "/permanent-lighting", "/maintenance-plan",
+]);
 
 type PageBuilderProps = {
   eyebrow: string;
@@ -23,6 +31,7 @@ export function PageBuilder({
   eyebrow,
   title,
   description,
+  sourcePage,
   image,
   bullets = [],
   steps = [],
@@ -31,6 +40,9 @@ export function PageBuilder({
 }: PageBuilderProps) {
   return (
     <>
+      {servicePaths.has(sourcePage) && (
+        <JsonLd data={buildServiceJsonLd({ name: eyebrow, description, path: sourcePage })} />
+      )}
       {faqs.length > 0 && <JsonLd data={buildFaqJsonLd(faqs)} />}
       <PageTemplate eyebrow={eyebrow} title={title} description={description} image={image} />
       <ServiceGallery items={gallery} />

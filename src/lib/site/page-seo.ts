@@ -4,7 +4,7 @@ export const pageSeo = {
   home: buildMetadata({
     title: 'Wolf Pack Wash | #1 Softwash & Home Services in Raleigh, NC',
     description:
-      'Wolf Pack Wash - the Triangle\'s trusted softwash and exterior cleaning team. House washing, window cleaning, gutter cleaning, concrete, driveway, deck, and lighting services in Raleigh, Cary, Apex, and Holly Springs NC. Same-day quotes.',
+      'House washing, soft washing, windows, gutters, concrete and lighting in Raleigh, Cary, Apex and Holly Springs NC. Request your free quote today.',
     path: '/',
     keywords: [
       'softwash Raleigh NC', 'house washing Raleigh', 'exterior cleaning near me',
@@ -16,28 +16,28 @@ export const pageSeo = {
   about: buildMetadata({
     title: 'About Wolf Pack Wash | Locally Owned Home Services in Raleigh NC',
     description:
-      'Wolf Pack Wash is a locally owned exterior cleaning company serving Raleigh, Cary, Apex, and Holly Springs NC. Fast quotes, strong results, and clear communication from a team that actually shows up.',
+      'A locally owned exterior cleaning company serving Raleigh, Cary, Apex and Holly Springs. Fast quotes, careful crews and clear communication.',
     path: '/about-us',
     keywords: ['about Wolf Pack Wash', 'exterior cleaning company Raleigh', 'locally owned pressure washing Raleigh'],
   }),
   services: buildMetadata({
     title: 'Home Services in Raleigh NC | Wolf Pack Wash',
     description:
-      'House washing, soft washing, window cleaning, gutter cleaning, concrete, driveway, deck, fence, sidewalk pressure washing, holiday lighting, and permanent lighting - all from Wolf Pack Wash in Raleigh NC.',
+      'House washing, windows, gutters, roofs, concrete, decks, fences and lighting across Raleigh and the Triangle. Request your free quote.',
     path: '/services',
     keywords: ['exterior cleaning services Raleigh', 'pressure washing services Raleigh NC', 'Wolf Pack Wash services'],
   }),
   contact: buildMetadata({
     title: 'Get a Free Quote | Wolf Pack Wash - Raleigh NC Home Services',
     description:
-      'Request a free exterior cleaning quote from Wolf Pack Wash. We serve Raleigh, Cary, Apex, and Holly Springs NC with same-day quote response. House washing, gutters, windows, concrete, and more.',
+      'Request a free quote in Raleigh, Cary, Apex or Holly Springs. Tell us how we can help and we\'ll get back to you fast.',
     path: '/contact',
     keywords: ['free pressure washing quote Raleigh', 'exterior cleaning quote Raleigh NC', 'get a quote Wolf Pack Wash'],
   }),
   houseWashing: buildMetadata({
     title: 'House Washing in Raleigh NC | Wolf Pack Wash Soft Wash Service',
     description:
-      'Professional house washing and soft washing in Raleigh, Cary, Apex, and Holly Springs NC. Wolf Pack Wash removes pollen, algae, mold, and mildew safely - restoring curb appeal fast. Same-day quotes.',
+      'Soft wash house washing in Raleigh, Cary, Apex and Holly Springs. Pollen, algae and mildew removed safely from any siding. Free quote.',
     path: '/house-washing',
     keywords: [
       'house washing Raleigh NC', 'soft washing Raleigh', 'softwash near me',
@@ -48,7 +48,7 @@ export const pageSeo = {
   exteriorPainting: buildMetadata({
     title: 'Exterior House Painting in Raleigh, Cary & Apex NC',
     description:
-      'Professional exterior house painting in Raleigh, Cary, Apex, and Holly Springs NC. Wolf Pack Wash delivers durable, clean exterior paint jobs - siding, trim, doors, and shutters - with proper prep and premium coatings. Free same-day quotes.',
+      'Exterior house painting in Raleigh, Cary, Apex and Holly Springs: siding, trim, doors and shutters with proper prep. Request a free quote.',
     path: '/exterior-painting',
     keywords: [
       'exterior painting Raleigh NC', 'house painting Raleigh NC', 'exterior house painters Cary NC',
@@ -59,7 +59,7 @@ export const pageSeo = {
   windowCleaning: buildMetadata({
     title: 'Window Cleaning in Raleigh NC | Wolf Pack Wash',
     description:
-      'Professional window cleaning in Raleigh, Cary, Apex, and Holly Springs NC. Streak-free glass inside and out - Wolf Pack Wash delivers better light and a sharper-looking home. Get a same-day quote.',
+      'Streak-free window cleaning in Raleigh, Cary, Apex and Holly Springs. Clear glass and clean frames, screens and sills. Request a free quote.',
     path: '/window-cleaning',
     keywords: [
       'window cleaning Raleigh NC', 'window washing Raleigh', 'window cleaning Cary NC',
@@ -69,7 +69,7 @@ export const pageSeo = {
   gutterCleaning: buildMetadata({
     title: 'Gutter Cleaning in Raleigh NC | Wolf Pack Wash',
     description:
-      'Gutter cleaning in Raleigh, Cary, Apex, and Holly Springs NC. Wolf Pack Wash clears leaves, debris, and clogs to protect your home from water damage, overflow, and foundation issues. Fast quotes.',
+      'Gutter cleaning in Raleigh, Cary, Apex and Holly Springs. Gutters and downspouts cleared so rain flows away from your home. Free quote.',
     path: '/gutter-cleaning',
     keywords: [
       'gutter cleaning Raleigh NC', 'gutter cleaning Cary NC', 'gutter cleaning Apex NC',
@@ -79,21 +79,21 @@ export const pageSeo = {
   residential: buildMetadata({
     title: 'Residential Home Services Raleigh NC | Wolf Pack Wash',
     description:
-      'Residential exterior cleaning for homeowners across the Triangle. Wolf Pack Wash handles house washing, windows, gutters, concrete, driveway, deck, fence, and lighting in Raleigh, Cary, Apex, and Holly Springs NC.',
+      'Exterior cleaning for Triangle homes: house washing, windows, gutters, roofs, concrete and decks. Request your free quote in Raleigh NC.',
     path: '/residential',
     keywords: ['residential exterior cleaning Raleigh', 'home exterior cleaning Triangle NC'],
   }),
   commercial: buildMetadata({
     title: 'Commercial Home Services Raleigh NC | Wolf Pack Wash',
     description:
-      'Commercial pressure washing and exterior cleaning in Raleigh NC. Wolf Pack Wash keeps storefronts, parking areas, and building exteriors clean and presentation-ready across Wake County.',
+      'Commercial exterior cleaning in Raleigh and the Triangle: storefronts, sidewalks, building washing and windows. Request a free quote.',
     path: '/commercial',
     keywords: ['commercial pressure washing Raleigh NC', 'commercial exterior cleaning Wake County'],
   }),
   softWashing: buildMetadata({
     title: 'Soft Washing in Raleigh NC | Wolf Pack Wash',
     description:
-      'Soft washing services in Raleigh, Cary, Apex, and Holly Springs NC. Wolf Pack Wash uses low-pressure chemical treatment to safely clean siding, stucco, vinyl, and painted surfaces without causing damage.',
+      'Low-pressure soft washing in Raleigh, Cary and Apex. Safe for vinyl, brick, stucco and trim, with results that last. Request a free quote.',
     path: '/soft-washing',
     keywords: [
       'soft washing Raleigh NC', 'softwash near me', 'soft wash vs pressure wash',
@@ -103,7 +103,7 @@ export const pageSeo = {
   concrete: buildMetadata({
     title: 'Concrete Pressure Washing Raleigh NC | Wolf Pack Wash',
     description:
-      'Concrete pressure washing in Raleigh, Cary, Apex, and Holly Springs NC. Wolf Pack Wash removes oil stains, algae, and years of buildup from driveways, walkways, and patio surfaces. Same-day quotes.',
+      'Concrete pressure washing in Raleigh, Cary and Apex: driveways, patios, walkways and pool decks cleaned of grime. Request a free quote.',
     path: '/concrete-pressure-washing',
     keywords: [
       'concrete pressure washing Raleigh NC', 'concrete cleaning Cary NC',
@@ -113,7 +113,7 @@ export const pageSeo = {
   deck: buildMetadata({
     title: 'Deck Pressure Washing Raleigh NC | Wolf Pack Wash',
     description:
-      'Deck pressure washing in Raleigh, Cary, Apex, and Holly Springs NC. Wolf Pack Wash removes mold, mildew, and weathered buildup so your deck looks clean and feels safe to use again.',
+      'Deck pressure washing in Raleigh, Cary and Apex. Mildew and gray buildup lifted from wood and composite decks. Request a free quote.',
     path: '/deck-pressure-washing',
     keywords: [
       'deck pressure washing Raleigh NC', 'deck cleaning Cary NC', 'deck washing Apex NC',
@@ -123,7 +123,7 @@ export const pageSeo = {
   driveway: buildMetadata({
     title: 'Driveway Pressure Washing Raleigh NC | Wolf Pack Wash',
     description:
-      'Driveway pressure washing in Raleigh, Cary, Apex, and Holly Springs NC. Wolf Pack Wash lifts oil stains, tire marks, and dark buildup so your driveway looks clean and maintained again.',
+      'Driveway pressure washing in Raleigh, Cary and Apex. Oil stains, tire marks and dark buildup lifted from concrete. Request a free quote.',
     path: '/driveway-pressure-washing',
     keywords: [
       'driveway pressure washing Raleigh NC', 'driveway cleaning Cary NC',
@@ -133,7 +133,7 @@ export const pageSeo = {
   fence: buildMetadata({
     title: 'Fence Pressure Washing Raleigh NC | Wolf Pack Wash',
     description:
-      'Fence pressure washing in Raleigh, Cary, Apex, and Holly Springs NC. Wolf Pack Wash restores wood, vinyl, and composite fences so they look fresh without the cost of replacement.',
+      'Fence pressure washing in Raleigh, Cary and Apex. Wood and vinyl fences cleaned of mildew and gray weathering. Request a free quote.',
     path: '/fence-pressure-washing',
     keywords: [
       'fence pressure washing Raleigh NC', 'fence cleaning Cary NC',
@@ -143,7 +143,7 @@ export const pageSeo = {
   sidewalk: buildMetadata({
     title: 'Sidewalk Pressure Washing Raleigh NC | Wolf Pack Wash',
     description:
-      'Sidewalk pressure washing in Raleigh, Cary, Apex, and Holly Springs NC. Wolf Pack Wash cleans algae, stains, and dark buildup off walkways and sidewalks to improve curb appeal and safety.',
+      'Sidewalk and walkway pressure washing in Raleigh, Cary and Apex for homes and businesses. Cleaner, safer paths. Request a free quote.',
     path: '/sidewalk-pressure-washing',
     keywords: [
       'sidewalk pressure washing Raleigh NC', 'sidewalk cleaning near me',
@@ -153,7 +153,7 @@ export const pageSeo = {
   permanentLighting: buildMetadata({
     title: 'Permanent Lighting Installation Raleigh NC | Wolf Pack Wash',
     description:
-      'Permanent RGB exterior lighting installation in Raleigh, Cary, Apex, and Holly Springs NC. Wolf Pack Wash installs app-controlled permanent lighting that looks great year-round for any occasion.',
+      'Permanent roofline lighting installed in Raleigh, Cary and Apex. Any color, any night, controlled from your phone. Request a free quote.',
     path: '/permanent-lighting',
     keywords: [
       'permanent lighting Raleigh NC', 'permanent RGB lighting installation',
@@ -164,7 +164,7 @@ export const pageSeo = {
   holidayLights: buildMetadata({
     title: 'Holiday Light Installation Raleigh NC | Wolf Pack Wash',
     description:
-      'Professional holiday light installation in Raleigh, Cary, Apex, and Holly Springs NC. Wolf Pack Wash installs, maintains, and removes seasonal holiday lighting so you can enjoy it without the hassle.',
+      'Holiday light installation in Raleigh, Cary and Apex. No ladders, no tangles, no stress. Request your free holiday lighting quote.',
     path: '/holiday-lights-installation',
     keywords: [
       'holiday light installation Raleigh NC', 'Christmas light installation Cary NC',
@@ -175,7 +175,7 @@ export const pageSeo = {
   maintenancePlan: buildMetadata({
     title: 'Exterior Care Plan Raleigh NC | Wolf Pack Wash Recurring Cleaning',
     description:
-      'Recurring exterior care plans for homeowners in Raleigh, Cary, Apex, and Holly Springs NC. Wolf Pack Wash keeps your home clean year-round with priority scheduling and member pricing.',
+      'The Exterior Care Plan keeps your home clean all year in Raleigh and the Triangle, with recurring service on a set schedule. Request a quote.',
     path: '/maintenance-plan',
     keywords: [
       'exterior cleaning plan Raleigh NC', 'recurring pressure washing Raleigh',
@@ -185,21 +185,21 @@ export const pageSeo = {
   gallery: buildMetadata({
     title: 'Before & After Gallery | Wolf Pack Wash Raleigh NC',
     description:
-      'Browse before-and-after photos of house washing, window cleaning, gutter cleaning, driveway pressure washing, deck cleaning, and lighting installs from Wolf Pack Wash across the Raleigh NC area.',
+      'Before and after photos of house washing, gutters, driveways, decks and lighting on real Triangle homes. See the results, then get a quote.',
     path: '/gallery',
     keywords: ['pressure washing before after Raleigh', 'exterior cleaning results Raleigh NC'],
   }),
   reviews: buildMetadata({
     title: 'Customer Reviews | Wolf Pack Wash Raleigh NC Home Services',
     description:
-      'Read reviews from homeowners across Raleigh, Cary, Apex, and Holly Springs NC who trust Wolf Pack Wash for house washing, gutter cleaning, window cleaning, and exterior care.',
+      'Read what Triangle homeowners say about Wolf Pack Wash house washing, windows, gutters and lighting. Then request your free quote.',
     path: '/reviews',
     keywords: ['Wolf Pack Wash reviews', 'pressure washing reviews Raleigh NC', 'exterior cleaning reviews Triangle'],
   }),
   fenceDeck: buildMetadata({
     title: 'Fence & Deck Cleaning in Raleigh NC | Wolf Pack Wash',
     description:
-      'Professional fence and deck cleaning in Raleigh, Cary, Apex, and Holly Springs NC. Wolf Pack Wash removes mold, mildew, algae, and weathered buildup from fences and decks in a single visit - restoring your outdoor space without replacement cost.',
+      'Fence and deck cleaning in Raleigh, Cary and Apex, both done in one visit. Mildew and gray weathering lifted. Request a free quote.',
     path: '/fence-deck-cleaning',
     keywords: [
       'fence and deck cleaning Raleigh NC', 'deck and fence washing Cary NC',
@@ -208,9 +208,9 @@ export const pageSeo = {
     ],
   }),
   roofWashing: buildMetadata({
-    title: 'Roof Washing in Raleigh NC | Soft Wash Roof Cleaning | Wolf Pack Wash',
+    title: 'Roof Washing in Raleigh NC | Wolf Pack Wash',
     description:
-      'Professional roof washing in Raleigh, Cary, Apex, and Holly Springs NC. Wolf Pack Wash uses soft washing to safely remove algae, black streaks, lichen, and staining from shingles - extending roof life without warranty damage.',
+      'Soft wash roof cleaning in Raleigh, Cary and Apex. Dark streaks and algae removed without high pressure. Request a free roof quote.',
     path: '/roof-washing',
     keywords: [
       'roof washing Raleigh NC', 'roof cleaning Raleigh NC', 'soft wash roof cleaning Raleigh',
@@ -222,7 +222,7 @@ export const pageSeo = {
   blog: buildMetadata({
     title: 'Home Services Tips & Guides | Wolf Pack Wash Blog - Raleigh NC',
     description:
-      'Exterior cleaning tips and homeowner guides from Wolf Pack Wash in Raleigh NC. Articles on house washing, gutter cleaning, soft washing, pressure washing, and home exterior care across the Triangle.',
+      'Exterior cleaning tips and homeowner guides for Raleigh and the Triangle, from house washing to gutters. Read, then request a free quote.',
     path: '/blog',
     keywords: ['exterior cleaning tips Raleigh', 'pressure washing guide NC', 'Wolf Pack Wash blog'],
   }),
