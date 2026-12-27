@@ -34,7 +34,8 @@ export type InteriorServicePage = {
   related: RelatedLink[];
 };
 
-const img = (slug: string, file: string) => `/images/services/${slug}/${file}`;
+// Photos are stored as WebP; names keep the .png form used in the image plan.
+const img = (slug: string, file: string) => `/images/services/${slug}/${file.replace(/\.png$/, ".webp")}`;
 
 const gallery = (slug: string, prefix: string, alts: string[]) =>
   alts.map((alt, i) => ({ src: img(slug, `${prefix}-GAL-${i + 1}.png`), alt }));
