@@ -89,6 +89,11 @@ export default function PrivacyPolicyPage() {
               related to your service inquiry, appointment scheduling, and follow-up communications.
             </p>
             <p className="mt-3">
+              Our service page forms and short request forms include an optional box for marketing texts about open slots and
+              seasonal deals. You can request a quote without checking it. Checking it lets {COMPANY} send you automated marketing
+              texts. Leaving it unchecked does not affect texts or calls about your request.
+            </p>
+            <p className="mt-3">
               Message frequency varies. Standard message and data rates may apply. You may opt out at any time by replying <strong className="text-white">STOP</strong> to
               any text message from us. For help, reply <strong className="text-white">HELP</strong> or contact us directly at {PHONE}.
             </p>

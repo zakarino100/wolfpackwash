@@ -17,10 +17,34 @@ export async function POST(request: Request) {
     notifyDiscordOfLead(payload),
   ]);
 
-  return NextResponse.json({
-    ok: true,
-    hhResult,
-    scoutResult,
-    discordResult,
-  });
+  // A lead counts as delivered when at least one configured destination accepted it.
+  // If destinations are configured and every one of them failed, tell the form so the
+  // visitor sees the error and can call, instead of a false "request received".
+  const attempted = [hhResult.forwarded, scoutResult.notified, discordResult.notified].filter(Boolean).length;
+  const delivered = [
+    hhResult.forwarded && hhResult.ok,
+    scoutResult.notified && scoutResult.ok,
+    discordResult.notified && discordResult.ok,
+  ].some(Boolean);
+  const ok = attempted === 0 || delivered;
+
+  if (!ok) {
+    console.error("Lead not delivered to any destination", {
+      source: payload.source,
+      pagePath: payload.pagePath,
+      hhStatus: "status" in hhResult ? hhResult.status : undefined,
+      scoutStatus: "status" in scoutResult ? scoutResult.status : undefined,
+      discordStatus: "status" in discordResult ? discordResult.status : undefined,
+    });
+  }
+
+  return NextResponse.json(
+    {
+      ok,
+      hhResult,
+      scoutResult,
+      discordResult,
+    },
+    { status: ok ? 200 : 502 },
+  );
 }

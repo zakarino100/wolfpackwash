@@ -47,6 +47,31 @@ const cards: Record<string, { href: string; body: string; image: string }> = {
     body: "Permanent RGB exterior lighting that keeps your home looking dialed in 365 days a year - any color, any occasion.",
     image: "/service-images/permanent-lighting.webp",
   },
+  "House Cleaning": {
+    href: "/house-cleaning",
+    body: "Interior cleaning for kitchens, baths and living spaces, one time or on a schedule.",
+    image: "/images/services/house-cleaning/CLEAN-HERO.webp",
+  },
+  "Interior Painting": {
+    href: "/interior-painting",
+    body: "Rooms, ceilings, trim and doors painted cleanly, with furniture moved and floors covered.",
+    image: "/images/services/interior-painting/PAINT-HERO.webp",
+  },
+  "Staining": {
+    href: "/staining",
+    body: "Decks, fences and front doors cleaned, prepped and stained to last through Carolina sun and rain.",
+    image: "/images/services/staining/STAIN-HERO.webp",
+  },
+  "Junk Removal": {
+    href: "/junk-removal",
+    body: "We haul away furniture, clutter and yard debris so you get your space back.",
+    image: "/images/services/junk-removal/JUNK-HERO.webp",
+  },
+  "Window Replacement": {
+    href: "/window-replacement",
+    body: "New, energy-efficient windows for your home, installed by a local team.",
+    image: "/images/services/window-replacement/WIN-HERO.webp",
+  },
 };
 
 export function ServiceGrid() {
@@ -55,7 +80,7 @@ export function ServiceGrid() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--accent)]">Our services</p>
-          <h2 className="mt-3 text-3xl font-semibold text-[var(--ink-strong)] sm:text-4xl">Everything your home's exterior needs - under one roof.</h2>
+          <h2 className="mt-3 text-3xl font-semibold text-[var(--ink-strong)] sm:text-4xl">Everything your home needs, inside and out, under one roof.</h2>
           <p className="mt-4 text-sm leading-7 text-[var(--ink-muted)] sm:text-base">
             Pick one service or bundle several. We keep the quote process fast and the scheduling flexible so you can get it done without the hassle.
           </p>
