@@ -70,6 +70,7 @@ export function QuickRequestForm({ service = "", id, className = "", bare = fals
       phone: String(data.get("phone") || ""),
       services: [picked],
       notes: `Marketing texts opt-in: ${marketing ? "yes" : "no"}`,
+      marketingOptIn: marketing,
       source: "wolf_pack_wash_quick_form",
       pagePath: window.location.pathname,
       landingPage: sessionStorage.getItem("wpw_landing") || window.location.pathname,

@@ -11,6 +11,14 @@ export type QuoteRequest = {
   phone: string;
   email?: string;
   notes?: string;
+  /** The visitor's own words, if the form asks for them. */
+  message?: string;
+  /** Preferred time, e.g. "This week". */
+  timing?: string;
+  /** Form-specific answers, label to value, e.g. { "Home size": "Up to 2,000 sq ft" }. */
+  details?: Record<string, string>;
+  /** The optional marketing texts box. */
+  marketingOptIn?: boolean;
   source?: string;
   pagePath?: string;
   referrer?: string;

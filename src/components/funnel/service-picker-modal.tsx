@@ -141,6 +141,7 @@ export function ServicePickerModal() {
       phone: form.phone,
       email: form.email || undefined,
       notes: detailBits.join(" | ") || undefined,
+      message: form.notes || undefined,
       source: "wolf_pack_wash_service_funnel",
       pagePath: typeof window !== "undefined" ? window.location.pathname : "/",
       landingPage: typeof window !== "undefined" ? sessionStorage.getItem("wpw_landing") || window.location.pathname : "/",
