@@ -89,7 +89,6 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       { title: "Bundled work", body: "Adding windows or gutters in the same visit." },
     ],
     faqs: [
-      { q: "Is soft washing the same as pressure washing?", a: "No. Soft washing uses low pressure and cleaning solutions. Pressure washing uses high-pressure water, which we save for concrete and other hard surfaces." },
       recurringFaq("Soft washing", "Many homes repeat it once a year after pollen season."),
     ],
   },
@@ -178,7 +177,6 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       { title: "Bundled work", body: "Adding a house wash or roof wash the same visit." },
     ],
     faqs: [
-      { q: "When should I clean gutters in Raleigh?", a: "Most homes need it at least twice a year: late spring after pollen, and late fall after the leaves drop. Heavy tree cover can mean more." },
       recurringFaq("Gutter cleaning", "Twice a year is the usual schedule."),
     ],
   },
@@ -287,7 +285,6 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       { title: "Staining after", body: "Adding staining once the wood dries." },
     ],
     faqs: [
-      { q: "Can you stain my deck after cleaning it?", a: "Yes. We can clean, prep and stain the deck. See our staining page for how that works." },
       recurringFaq("Deck cleaning", "Many homes do it once a year."),
     ],
   },
@@ -396,7 +393,6 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       { title: "Timing", body: "Earlier bookings have more date choices." },
     ],
     faqs: [
-      { q: "Do you take the lights down after the season?", a: "Yes. Takedown and removal is included." },
     ],
   },
   "/permanent-lighting": {
@@ -424,7 +420,6 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       { title: "Timing", body: "When you want it installed." },
     ],
     faqs: [
-      { q: "Can I change the colors myself?", a: "Yes. You run every color and schedule from your phone." },
     ],
   },
 };
@@ -444,7 +439,6 @@ export const interiorDetails: Record<string, Pick<ServiceDetail, "h1" | "intro" 
       { title: "How often", body: "One time or on a recurring schedule." },
     ],
     faqs: [
-      { q: "Do you clean homes in Cary and Apex?", a: "Yes. We clean homes across Raleigh, Cary, Apex, Holly Springs and the rest of Wake County." },
       { q: "Can I do a move-out clean?", a: "Yes. A move-out clean includes inside the fridge, oven and cabinets, and you can add junk removal the same week." },
     ],
   },
@@ -461,7 +455,6 @@ export const interiorDetails: Record<string, Pick<ServiceDetail, "h1" | "intro" 
       { title: "Color changes", body: "Big color changes can need extra coats." },
     ],
     faqs: [
-      { q: "Do you move the furniture?", a: "Yes. Furniture is moved and floors are covered before we paint, and we put the room back together when we finish." },
     ],
   },
   staining: {
@@ -510,7 +503,6 @@ export const interiorDetails: Record<string, Pick<ServiceDetail, "h1" | "intro" 
       { title: "Timing", body: "When you want the work done." },
     ],
     faqs: [
-      { q: "Do I have to replace every window?", a: "No. We tell you which windows can wait, not just which ones to replace." },
     ],
   },
 };
