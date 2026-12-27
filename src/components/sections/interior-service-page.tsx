@@ -43,7 +43,7 @@ export function InteriorServicePage({ page, hero, gallery }: Props) {
             src={hero.desktop}
             alt={`${page.service} in Raleigh, Cary and Apex NC`}
             eager
-            className="aspect-[4/3] w-full rounded-[1.5rem] object-cover shadow-[0_30px_80px_rgba(0,0,0,0.45)] sm:rounded-[2rem] lg:col-start-1 lg:row-start-2"
+            className="aspect-[4/3] w-full rounded-[1.5rem] object-cover shadow-[0_30px_80px_rgba(0,0,0,0.45)] sm:rounded-[2rem] lg:col-start-1 lg:row-start-2 lg:aspect-[16/9]"
           />
           <div className="lg:col-start-1 lg:row-start-1">
             <h1 className="text-xs font-semibold uppercase tracking-[0.3em] text-[#ff5a60]">{extra?.h1 ?? page.eyebrow}</h1>
