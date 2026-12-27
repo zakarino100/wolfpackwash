@@ -101,7 +101,7 @@ export function InteriorServicePage({ page, hero, gallery }: Props) {
         </div>
       </section>
 
-      {page.checklist ? <IncludedCards heading={page.checklist.heading} items={page.checklist.items.map((title) => ({ title }))} /> : null}
+      {page.checklist ? <IncludedCards kicker={page.service} heading={page.checklist.heading} items={page.checklist.items.map((title) => ({ title }))} /> : null}
 
       {page.cards ? (
         <section className="bg-[var(--surface-0)] py-16 text-[var(--ink)] sm:py-20">

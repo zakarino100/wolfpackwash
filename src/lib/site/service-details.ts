@@ -492,7 +492,7 @@ export const interiorDetails: Record<string, Pick<ServiceDetail, "h1" | "intro" 
   "window-replacement": {
     h1: "Window Replacement in Raleigh, NC",
     intro: [
-      "New energy-efficient windows seal out drafts, quiet the street and help with heating and cooling bills.",
+      "Drafty, foggy or sticking windows make rooms uncomfortable and can push heating and cooling bills up.",
       "We tell you which windows can wait, not just which ones to replace.",
     ],
     factors: [
