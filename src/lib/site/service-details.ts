@@ -229,7 +229,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     factors: [
       { title: "Driveway size", body: "Length and width of the driveway." },
       { title: "Stains", body: "Everyday dirt versus heavy mildew or rust." },
-      { title: "Spots", body: "Rust or other stubborn spots that need extra work." },
+      { title: "Surface", body: "Concrete or asphalt, and how worn the surface is." },
       { title: "Bundled work", body: "Adding walkways, the patio or a house wash." },
     ],
     faqs: [recurringFaq("Driveway cleaning", "Once a year keeps most driveways looking clean.")],
@@ -365,7 +365,6 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       { title: "Bundled work", body: "Adding a house wash before painting." },
     ],
     faqs: [
-      { q: "Do you wash the house before painting?", a: "Paint goes on best over a clean surface, so many homeowners book a house wash first. We can include it in your quote." },
     ],
   },
   "/holiday-lights-installation": {
