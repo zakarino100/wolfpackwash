@@ -153,6 +153,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     ],
   },
   "/gutter-cleaning": {
+    heroPosition: "85% center",
     h1: "Gutter Cleaning in Raleigh, NC",
     intro: [
       "Triangle trees fill gutters twice a year: pollen and seeds in spring, and a heavy load of leaves in late fall when the oaks let go. When gutters clog, water spills over the edge onto siding, fascia and the ground at your foundation.",
@@ -429,7 +430,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
 };
 
 /** Extra content for the five interior pages, keyed by slug. */
-export const interiorDetails: Record<string, Pick<ServiceDetail, "h1" | "intro" | "factors" | "faqs">> = {
+export const interiorDetails: Record<string, Pick<ServiceDetail, "h1" | "intro" | "factors" | "faqs" | "heroPosition">> = {
   "house-cleaning": {
     h1: "House Cleaning in Raleigh, NC",
     intro: [
@@ -464,6 +465,7 @@ export const interiorDetails: Record<string, Pick<ServiceDetail, "h1" | "intro" 
     ],
   },
   staining: {
+    heroPosition: "right center",
     h1: "Deck, Fence and Door Staining in Raleigh, NC",
     intro: [
       "Carolina sun and rain fade and peel wood fast. We clean, prep and stain decks, fences and front doors in the right order so the stain soaks in instead of peeling.",

@@ -13,12 +13,14 @@ export function SafeImage({
   className,
   label,
   eager = false,
+  objectPosition,
 }: {
   src: string;
   alt: string;
   className?: string;
   label?: string;
   eager?: boolean;
+  objectPosition?: string;
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -42,6 +44,7 @@ export function SafeImage({
       src={src}
       alt={alt}
       className={className}
+      style={objectPosition ? { objectPosition } : undefined}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
       onError={() => setFailed(true)}
