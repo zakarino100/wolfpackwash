@@ -175,7 +175,8 @@ export function ServiceRequestForm({ service, ctaLabel, thankYou, timingOptions,
       {!timing && <p className="text-center text-xs text-[var(--ink-faint)]">Pick a walkthrough time to continue.</p>}
       {status === "error" && (
         <p className="text-center text-xs text-[#C81920]" role="alert">
-          Something went wrong sending your request. Please try again or call us.
+          We couldn&apos;t send your request. Please try again, or call us at{" "}
+          <a href="tel:+19846007038" className="font-semibold underline">(984) 600-7038</a>.
         </p>
       )}
       <p className="text-center text-[11px] leading-5 text-[var(--ink-faint)]">

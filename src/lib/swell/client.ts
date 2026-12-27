@@ -38,6 +38,9 @@ export function swellIntakeBody(payload: QuoteRequest) {
   if (payload.stories) details["Stories"] = payload.stories;
   if (payload.approxSqft) details["Approx sqft"] = payload.approxSqft;
   const recurring = payload.recurringServices ?? [];
+  // Older forms send one frequency for the whole request instead of a per-service list.
+  const singleFrequency = payload.frequency && payload.frequency !== "One-Time" && !recurring.length ? payload.frequency : null;
+  if (singleFrequency && singleFrequency !== "Recurring") details["Frequency"] = singleFrequency;
   return {
     name,
     phone: payload.phone,
@@ -46,11 +49,11 @@ export function swellIntakeBody(payload: QuoteRequest) {
     service: payload.services?.[0],
     services: payload.services ?? [],
     recurring_services: recurring,
-    schedule: recurring.length ? "recurring" : payload.frequency === "One-Time" ? "one-time" : undefined,
+    schedule: recurring.length || singleFrequency ? "recurring" : payload.frequency === "One-Time" ? "one-time" : undefined,
     timing: payload.timing || undefined,
     details,
     marketing_opt_in: typeof payload.marketingOptIn === "boolean" ? payload.marketingOptIn : undefined,
-    message: payload.message || undefined,
+    message: payload.message || payload.notes || undefined,
     form: formName(payload.source),
     page_url: payload.pagePath,
     landing_page: payload.landingPage,

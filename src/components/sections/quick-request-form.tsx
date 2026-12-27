@@ -163,7 +163,8 @@ export function QuickRequestForm({ service = "", id, className = "", bare = fals
       </button>
       {status === "error" && (
         <p className="text-center text-xs text-[#C81920]" role="alert">
-          Something went wrong sending your request. Please try again or call us.
+          We couldn&apos;t send your request. Please try again, or call us at{" "}
+          <a href="tel:+19846007038" className="font-semibold underline">(984) 600-7038</a>.
         </p>
       )}
       <p className="text-center text-[11px] leading-5 text-[var(--ink-faint)]">

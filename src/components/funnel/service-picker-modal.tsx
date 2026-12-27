@@ -420,7 +420,8 @@ export function ServicePickerModal() {
                         </div>
                         {status === "error" && (
                           <p className="text-sm text-[var(--accent)]">
-                            Something went wrong. Please try again or call us directly.
+                            We couldn&apos;t send your request. Please try again, or call us at{" "}
+                            <a href="tel:+19846007038" className="font-semibold underline">(984) 600-7038</a>.
                           </p>
                         )}
                       </div>
