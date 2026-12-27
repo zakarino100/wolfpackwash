@@ -93,7 +93,7 @@ export function ServiceGrid() {
               <Link
                 key={service}
                 href={card?.href ?? "/services"}
-                className="group relative flex min-h-[240px] flex-col justify-end overflow-hidden rounded-3xl border border-[var(--hairline)] transition duration-300 hover:-translate-y-0.5 hover:border-[#C81920]/60 hover:shadow-[0_12px_36px_rgba(200,25,32,0.22)]"
+                className="group relative flex min-h-[280px] flex-col justify-end overflow-hidden rounded-3xl border border-[var(--hairline)] transition duration-300 hover:-translate-y-0.5 hover:border-[#C81920]/60 hover:shadow-[0_12px_36px_rgba(200,25,32,0.22)]"
               >
                 {card?.image && (
                   <img
@@ -103,13 +103,13 @@ export function ServiceGrid() {
                     loading="lazy"
                   />
                 )}
-                <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,17,27,0.96)_0%,rgba(7,17,27,0.70)_45%,rgba(7,17,27,0.18)_100%)]" />
+                <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,17,27,0.86)_0%,rgba(7,17,27,0.5)_38%,rgba(7,17,27,0)_68%)]" />
                 <div className="relative p-5">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-lg font-semibold leading-snug text-white">{service}</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">{service}</h3>
                     <span className="mt-0.5 shrink-0 text-[#C81920] transition duration-200 group-hover:translate-x-1">→</span>
                   </div>
-                  <p className="mt-2 text-sm leading-6 text-white/80">
+                  <p className="mt-2 text-sm leading-6 text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">
                     {card?.body ?? "Get the job done right with a clear quote and fast scheduling."}
                   </p>
                 </div>

@@ -148,15 +148,14 @@ const cityPages: Partial<Record<CitySlug, CityPageContent>> = {
         ],
       },
       {
-        heading: "Holiday lighting, permanent lighting, and the Exterior Care Plan",
+        heading: "Holiday lighting, permanent lighting, and recurring service",
         paragraphs: [
           "Holiday light installation is quoted on its own. Tell us what you want lit and we'll price the install. Permanent RGB lighting is a separate project if you want color on the house year-round.",
-          "The Exterior Care Plan is how you stop chasing appointments every spring. Starter, Preferred, and Signature. Members get priority scheduling. We walk through the exact scope when you sign up.",
+          "You can put any service on a schedule. When you request a quote, pick the services you want recurring and how often for each one.",
         ],
         links: [
           { href: "/holiday-lights-installation", label: "Holiday light installation" },
           { href: "/permanent-lighting", label: "Permanent lighting" },
-          { href: "/maintenance-plan", label: "Exterior Care Plan" },
         ],
       },
       {
@@ -253,7 +252,7 @@ const cityPages: Partial<Record<CitySlug, CityPageContent>> = {
       },
       {
         q: "Can I stay on a schedule instead of booking every spring?",
-        a: "Yes. The Exterior Care Plan has Starter, Preferred, and Signature tiers. Members get priority scheduling. We walk through the exact scope when you sign up.",
+        a: "Yes. When you request a quote, choose recurring service and pick how often you want each service: monthly, quarterly, twice a year or once a year.",
       },
       {
         q: "What if the wash isn't right?",
@@ -263,7 +262,7 @@ const cityPages: Partial<Record<CitySlug, CityPageContent>> = {
     closingHeading: "Ready for a same-day quote?",
     closingParagraphs: [
       "Send the address and the services you want. We'll reply the same day with pricing and the next open date.",
-      "If you'd rather not rebook every spring, start with the Exterior Care Plan.",
+      "If you'd rather not rebook every spring, choose recurring service in your quote.",
     ],
     relatedLinks: [
       { href: "/house-washing", label: "House washing" },
@@ -273,7 +272,6 @@ const cityPages: Partial<Record<CitySlug, CityPageContent>> = {
       { href: "/window-cleaning", label: "Window cleaning" },
       { href: "/driveway-pressure-washing", label: "Driveway pressure washing" },
       { href: "/holiday-lights-installation", label: "Holiday light installation" },
-      { href: "/maintenance-plan", label: "Exterior Care Plan" },
       { href: "/contact", label: "Same-day quote" },
       { href: "/blog", label: "Blog" },
       { href: "/services", label: "All services" },

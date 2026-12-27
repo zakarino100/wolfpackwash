@@ -33,9 +33,7 @@ export function QuoteBand({ compact = false, preselect, showPlan = false }: Quot
           Call {siteConfig.phoneDisplay}
         </a>
         {showPlan ? (
-          <Link className="blog-quiet text-sm font-semibold" href="/maintenance-plan">
-            See the Exterior Care Plan
-          </Link>
+          <span className="blog-quiet text-sm">Want it on a schedule? Choose recurring service in your quote.</span>
         ) : null}
       </div>
     </aside>

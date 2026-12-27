@@ -34,7 +34,6 @@ const routes: RouteConfig[] = [
   { path: "/roof-washing", priority: 0.92, changeFrequency: "monthly" },
   { path: "/holiday-lights-installation", priority: 0.88, changeFrequency: "monthly" },
   { path: "/permanent-lighting", priority: 0.88, changeFrequency: "monthly" },
-  { path: "/maintenance-plan", priority: 0.88, changeFrequency: "monthly" },
   { path: "/house-cleaning", priority: 0.88, changeFrequency: "monthly" },
   { path: "/interior-painting", priority: 0.88, changeFrequency: "monthly" },
   { path: "/staining", priority: 0.88, changeFrequency: "monthly" },

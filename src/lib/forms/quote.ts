@@ -4,6 +4,8 @@ export type QuoteRequest = {
   address: string;
   services: string[];
   frequency?: string;
+  /** Services the customer wants repeated, each with its own frequency. */
+  recurringServices?: { service: string; frequency: string }[];
   stories?: string;
   approxSqft?: string;
   phone: string;

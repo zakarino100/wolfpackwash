@@ -9,7 +9,6 @@ export const serviceOptions = [
   "Fence Cleaning",
   "Holiday Lights",
   "Permanent Lighting",
-  "Exterior Care Plan",
   "Exterior Painting",
   "House Cleaning",
   "Interior Painting",
@@ -19,10 +18,12 @@ export const serviceOptions = [
   "Something else",
 ] as const;
 
-export const frequencyOptions = [
-  "One-Time",
+/** How often a recurring service repeats. Chosen per service in the quote form. */
+export const recurringFrequencyOptions = [
+  "Weekly",
+  "Every 2 weeks",
   "Monthly",
   "Quarterly",
-  "Bi-Annual",
-  "Annual",
+  "Twice a year",
+  "Once a year",
 ] as const;

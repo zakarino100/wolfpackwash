@@ -137,7 +137,7 @@ export const interiorPages = {
     related: [
       { label: "Junk Removal", href: "/junk-removal" },
       { label: "Window Cleaning", href: "/window-cleaning" },
-      { label: "Exterior Care Plan", href: "/maintenance-plan" },
+      { label: "Gutter Cleaning", href: "/gutter-cleaning" },
     ],
   },
   interiorPainting: {

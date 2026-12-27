@@ -131,7 +131,7 @@ export function Hero() {
           <source src="/hero-video.mp4" type="video/mp4" />
         </video>
       )}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#07111b]/78 via-[#07111b]/55 to-[#07111b]/35" />
+      <div className="absolute inset-0 bg-[#07111b]/55 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#07111b]/72 lg:via-[#07111b]/30 lg:to-transparent" />
 
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 px-4 pb-14 pt-24 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:px-8 lg:pb-20 lg:pt-28">
         {/* Left: copy + funnel */}

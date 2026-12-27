@@ -86,20 +86,21 @@ export function CityLanding({ city }: { city: PublishedCity }) {
       <JsonLd data={jsonLd} />
       <JsonLd data={buildFaqJsonLd(city.faqs)} />
 
-      <section className="relative isolate overflow-hidden bg-[#07111b] py-20 text-white sm:py-28">
-        <Image
-          src="/hero-images/house-washing.webp"
-          alt="Soft-washed home exterior"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-90"
-        />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#07111b]/80 via-[#07111b]/35 to-[#07111b]/10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#07111b]/70 via-transparent to-transparent" />
-        <div className="relative mx-auto max-w-4xl px-4 text-left sm:px-6 lg:px-8">
+      <section className="relative isolate overflow-hidden bg-[#07111b] text-white">
+        <div className="relative mx-auto grid max-w-7xl gap-7 px-4 pb-12 pt-5 sm:px-6 sm:pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12 lg:px-8 lg:py-20">
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.5rem] shadow-[0_30px_80px_rgba(0,0,0,0.45)] sm:rounded-[2rem] lg:order-2">
+          <Image
+            src="/hero-images/house-washing.webp"
+            alt="Soft-washed home exterior in Raleigh NC"
+            fill
+            priority
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+        <div className="relative text-left lg:order-1">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#ff5a60]">{city.eyebrow}</p>
-          <h1 className="mt-4 text-4xl font-semibold leading-tight text-white sm:text-5xl">{city.title}</h1>
+          <h1 className="mt-3 text-[2rem] font-semibold leading-[1.12] text-white sm:mt-4 sm:text-5xl sm:leading-tight">{city.title}</h1>
           <div className="mt-5 max-w-3xl space-y-4 text-base leading-8 text-white/85">
             {city.intro.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -131,6 +132,7 @@ export function CityLanding({ city }: { city: PublishedCity }) {
               Call {siteConfig.phoneDisplay}
             </a>
           </div>
+        </div>
         </div>
       </section>
 
@@ -291,11 +293,6 @@ export function CityLanding({ city }: { city: PublishedCity }) {
                 Call {siteConfig.phoneDisplay}
               </a>
             </div>
-            <p className="mt-6 text-sm text-[var(--ink-muted)]">
-              <Link href="/maintenance-plan" className="font-semibold text-[#C81920] underline underline-offset-4">
-                Exterior Care Plan
-              </Link>
-            </p>
           </Reveal>
         </div>
       </section>

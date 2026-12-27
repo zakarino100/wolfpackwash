@@ -273,5 +273,5 @@ const CARE_PLAN_CATEGORIES = new Set([
 ]);
 
 export function showCarePlan(categorySlug: string, markdown: string): boolean {
-  return CARE_PLAN_CATEGORIES.has(categorySlug) || markdown.includes("/maintenance-plan");
+  return CARE_PLAN_CATEGORIES.has(categorySlug) || markdown.includes("recurring");
 }

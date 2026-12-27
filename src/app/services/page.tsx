@@ -8,9 +8,8 @@ export const metadata: Metadata = pageSeo.services;
 
 export default function Page() {
   return (
-    <>
-    <ServiceGrid />
     <PageBuilder
+      afterHero={<ServiceGrid />}
       eyebrow={pageContent.services.eyebrow}
       title={pageContent.services.title}
       description={pageContent.services.description}
@@ -53,11 +52,10 @@ export default function Page() {
           a: 'Most quote requests receive a same-day response. We aim to get back to you with clear pricing and availability within hours of receiving your form.',
         },
         {
-          q: 'Do you offer recurring exterior care plans?',
-          a: 'Yes - our Exterior Care Plan puts your home on a recurring cleaning schedule with priority scheduling and member pricing. It\'s the best option for homeowners who want to stay ahead of buildup without chasing appointments every season.',
+          q: 'Can I put a service on a recurring schedule?',
+          a: 'Yes. Any service can be recurring. When you request a quote, choose recurring service, pick which services repeat and how often for each one: monthly, quarterly, twice a year or once a year.',
         },
       ]}
     />
-    </>
   );
 }

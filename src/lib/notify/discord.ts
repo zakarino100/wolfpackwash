@@ -21,6 +21,9 @@ export async function notifyDiscordOfLead(payload: QuoteRequest) {
     payload.stories ? `Stories: ${payload.stories}` : null,
     payload.approxSqft ? `Approx sqft: ${payload.approxSqft}` : null,
     payload.frequency ? `Frequency: ${payload.frequency}` : null,
+    payload.recurringServices?.length
+      ? `Recurring: ${payload.recurringServices.map((r) => `${r.service} (${r.frequency})`).join(", ")}`
+      : null,
     payload.notes ? `Notes: ${payload.notes}` : null,
     `Source: ${payload.source || "wolf_pack_wash_website"}`,
   ].filter(Boolean);
