@@ -93,21 +93,44 @@ function ServicePicker() {
   );
 }
 
+/** True on tablet and desktop screens when the visitor has not asked for less motion or data. */
+function useShowVideo() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 768px)").matches;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    setShow(wide && !calm && !conn?.saveData);
+  }, []);
+  return show;
+}
+
 export function Hero() {
+  const showVideo = useShowVideo();
   return (
     <section className="relative isolate overflow-hidden bg-[#07111b] text-white">
-      {/* Hero background video (pulled from the original Replit build) */}
-      <video
-        className="absolute inset-0 h-full w-full object-cover"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        poster="/gallery-images/real-house-wash.webp"
-      >
-        <source src="/hero-video.mp4" type="video/mp4" />
-      </video>
+      {/* Hero background: a light poster image loads first; the video only loads on larger screens. */}
+      <Image
+        src="/hero-images/hero-video-poster.webp"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="absolute inset-0 object-cover"
+      />
+      {showVideo && (
+        <video
+          className="absolute inset-0 h-full w-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/hero-images/hero-video-poster.webp"
+        >
+          <source src="/hero-video.mp4" type="video/mp4" />
+        </video>
+      )}
       <div className="absolute inset-0 bg-gradient-to-br from-[#07111b]/78 via-[#07111b]/55 to-[#07111b]/35" />
 
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 px-4 pb-14 pt-24 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:px-8 lg:pb-20 lg:pt-28">

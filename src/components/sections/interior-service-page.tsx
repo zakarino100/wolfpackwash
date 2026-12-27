@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ServiceRequestForm } from "@/components/sections/service-request-form";
+import { TrustSection } from "@/components/sections/conversion-blocks";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Reveal } from "@/components/ui/reveal";
 import { SafeImage } from "@/components/ui/safe-image";
@@ -213,7 +214,7 @@ export function InteriorServicePage({ page, hero, gallery }: Props) {
             </div>
           </div>
 
-          {/* Urgency strip: hidden until a spot count is set for the page */}
+          {/* Urgency strip: shown when the page sets an urgency line */}
           {page.urgency ? (
             <div className="rounded-2xl bg-[#C81920] px-6 py-4 text-center text-sm font-semibold text-white">{page.urgency}</div>
           ) : null}
@@ -264,6 +265,7 @@ export function InteriorServicePage({ page, hero, gallery }: Props) {
           </div>
         </div>
       </section>
+      <TrustSection showGuarantee={false} showForm={false} />
     </>
   );
 }

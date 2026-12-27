@@ -1,7 +1,9 @@
 import { PageTemplate } from "@/components/ui/page-template";
 import { ServiceGallery } from "@/components/sections/service-gallery";
 import { CtaBand } from "@/components/sections/content-sections";
-import { QuoteCta } from "@/components/funnel/quote-cta";
+import { QuickRequestForm } from "@/components/sections/quick-request-form";
+import { TrustSection, RelatedServices } from "@/components/sections/conversion-blocks";
+import { formServiceFor } from "@/lib/site/service-links";
 import { Reveal } from "@/components/ui/reveal";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buildFaqJsonLd, buildServiceJsonLd } from "@/lib/site/seo";
@@ -14,6 +16,9 @@ const servicePaths = new Set([
   "/fence-pressure-washing", "/sidewalk-pressure-washing", "/fence-deck-cleaning",
   "/exterior-painting", "/holiday-lights-installation", "/permanent-lighting", "/maintenance-plan",
 ]);
+
+/** Pages that get the guarantee and reviews block: every service page plus the residential, commercial and services hubs. */
+const trustPaths = new Set([...servicePaths, "/residential", "/commercial", "/services"]);
 
 type PageBuilderProps = {
   eyebrow: string;
@@ -67,25 +72,17 @@ export function PageBuilder({
             </div>
           </Reveal>
           <Reveal delay={0.08}>
-            <div className="flex flex-col items-start gap-5 rounded-[2rem] border border-[var(--hairline)] bg-[var(--card)] p-7 shadow-[0_28px_80px_rgba(11,18,32,0.08)] themed-card sm:p-8">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[var(--accent)]/12 text-[var(--accent)]">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M4 20c2.5-9 5-13 8-13s5.5 4 8 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                  <path d="M9 7c0-2.2 1.3-4 3-4s3 1.8 3 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                </svg>
-              </span>
+            <div id="request" className="flex flex-col gap-4 rounded-[2rem] border border-[var(--hairline)] bg-[var(--card)] p-6 shadow-[0_28px_80px_rgba(11,18,32,0.08)] themed-card sm:p-8">
               <div>
                 <h3 className="text-2xl font-semibold text-[var(--ink-strong)]">Request your free quote</h3>
                 <p className="mt-2 text-sm leading-7 text-[var(--ink-muted)]">
-                  Our 3-step quote builder takes about 30 seconds. Pick your services, drop your address, and we'll respond the same day with pricing.
+                  Our calendar fills up in busy season. Send a request now and we&apos;ll reply the same day with your quote and the next open date.
                 </p>
               </div>
-              <QuoteCta className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#C81920] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_16px_40px_rgba(200,25,32,0.30)] transition duration-200 hover:bg-[#a8141a] active:scale-[0.99] sm:w-auto">
-                Start my free quote
-              </QuoteCta>
+              <QuickRequestForm service={formServiceFor(sourcePage)} bare />
               <a
                 href={siteConfig.phoneHref}
-                className="text-sm font-semibold text-[var(--ink)] underline-offset-4 hover:underline"
+                className="text-center text-sm font-semibold text-[var(--ink)] underline-offset-4 hover:underline"
               >
                 Or call {siteConfig.phoneDisplay}
               </a>
@@ -141,6 +138,8 @@ export function PageBuilder({
           </div>
         ) : null}
       </section>
+      {trustPaths.has(sourcePage) && <TrustSection showForm={false} />}
+      {servicePaths.has(sourcePage) && <RelatedServices path={sourcePage} />}
       <CtaBand />
     </>
   );

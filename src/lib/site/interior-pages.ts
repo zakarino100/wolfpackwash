@@ -35,6 +35,9 @@ export type InteriorServicePage = {
 };
 
 // Photos are stored as WebP; names keep the .png form used in the image plan.
+/** Shared urgency line: no prices, offers or deadlines. */
+const URGENCY = "Our calendar fills up in busy season. Send your request now and we'll reply the same day with the next open date.";
+
 const img = (slug: string, file: string) => `/images/services/${slug}/${file.replace(/\.png$/, ".webp")}`;
 
 const gallery = (slug: string, prefix: string, alts: string[]) =>
@@ -121,7 +124,7 @@ export const interiorPages = {
       { title: "We deep clean every room", body: "Checklist in hand, top to bottom, with your add-ons.", image: img("house-cleaning", "CLEAN-STEP-2.png") },
       { title: "You walk through first", body: "You check every room, and you pay only once you're happy.", image: img("house-cleaning", "CLEAN-STEP-3.png") },
     ],
-    urgency: "",
+    urgency: URGENCY,
     faqs: [
       { q: "Do I need to be home?", a: "No. Many homeowners leave a code or key. We text before we arrive and when we finish." },
       { q: "Do you bring supplies?", a: "Yes, all supplies and equipment. Tell us if you prefer a product you already use." },
@@ -192,7 +195,7 @@ export const interiorPages = {
       { title: "We prep and paint", body: "Furniture moved, floors covered, holes patched, two coats.", image: img("interior-painting", "PAINT-STEP-2.png") },
       { title: "You walk through first", body: "We put the room back together and you pay once you're happy.", image: img("interior-painting", "PAINT-STEP-3.png") },
     ],
-    urgency: "",
+    urgency: URGENCY,
     faqs: [
       { q: "How long does it take?", a: "An accent wall or a bathroom is done in one day. Full rooms and whole homes get a timeline at the walkthrough." },
       { q: "Can I use my own paint?", a: "Yes, or we can supply it. We'll cover both options at your walkthrough." },
@@ -268,7 +271,7 @@ export const interiorPages = {
       { title: "We clean, prep and stain", body: "Wash, dry time, sanding, two coats.", image: img("staining", "STAIN-STEP-2.png") },
       { title: "You walk the finished wood", body: "You pay once you're happy.", image: img("staining", "STAIN-STEP-3.png") },
     ],
-    urgency: "",
+    urgency: URGENCY,
     faqs: [
       { q: "How long does stain last?", a: "Usually a few years on decks and longer on vertical fences, depending on sun and foot traffic. We tell you what to expect for your wood at the walkthrough." },
       { q: "Can you stain in winter?", a: "Only on dry days that are warm enough for the stain to cure. We schedule around the forecast." },
@@ -343,7 +346,7 @@ export const interiorPages = {
       { title: "We lift, load and haul", body: "Everything you point to, from anywhere on the property.", image: img("junk-removal", "JUNK-STEP-2.png") },
       { title: "We sweep up and you check", body: "You pay once the space is clear.", image: img("junk-removal", "JUNK-STEP-3.png") },
     ],
-    urgency: "",
+    urgency: URGENCY,
     faqs: [
       { q: "Do I need to be home?", a: "Not if the items are outside or in an open garage. We text photos when we're done." },
       { q: "How fast can you come?", a: "Often within the same week. Your quote shows the next open days." },
@@ -413,7 +416,7 @@ export const interiorPages = {
       { title: "We order and install", body: "Measured to fit, old windows removed and hauled away.", image: img("window-replacement", "WIN-STEP-2.png") },
       { title: "You check every window", body: "Open, close, lock. You pay once you're happy.", image: img("window-replacement", "WIN-STEP-3.png") },
     ],
-    urgency: "",
+    urgency: URGENCY,
     faqs: [
       { q: "How much do replacement windows cost?", a: "It depends on size, style and how many windows. You get a written quote at the free draft check." },
       { q: "Do I have to replace every window?", a: "No. We show you which ones need it now and which can wait." },
