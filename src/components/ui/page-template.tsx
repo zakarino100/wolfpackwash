@@ -12,6 +12,8 @@ type PageTemplateProps = {
   imagePosition?: string;
   primaryHref?: string;
   primaryLabel?: string;
+  /** The page is the services list itself, so the second button calls instead of linking back here. */
+  onServicesPage?: boolean;
 };
 
 const TRUST = ["Licensed & insured", "100% satisfaction guarantee", "Same-day quotes"];
@@ -28,6 +30,7 @@ export function PageTemplate({
   h1,
   imagePosition = "center",
   primaryLabel = "Get Free Quote",
+  onServicesPage = false,
 }: PageTemplateProps) {
   const Kicker = h1 ? "h1" : "p";
   const Headline = h1 ? "p" : "h1";
@@ -62,12 +65,21 @@ export function PageTemplate({
             <QuoteCta className="inline-flex items-center justify-center rounded-full bg-[#C81920] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_16px_40px_rgba(200,25,32,0.30)] transition hover:bg-[#a8141a]">
               {primaryLabel}
             </QuoteCta>
-            <Link
-              href="/services"
-              className="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/10"
-            >
-              View all services
-            </Link>
+            {onServicesPage ? (
+              <a
+                href="tel:+19846007038"
+                className="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/10"
+              >
+                Call (984) 600-7038
+              </a>
+            ) : (
+              <Link
+                href="/services"
+                className="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/10"
+              >
+                View all services
+              </Link>
+            )}
           </div>
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-white/75">
             {TRUST.map((t) => (

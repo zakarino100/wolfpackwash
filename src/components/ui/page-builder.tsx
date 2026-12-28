@@ -73,6 +73,7 @@ export function PageBuilder({
         image={image}
         h1={details?.h1}
         imagePosition={details?.heroPosition}
+        onServicesPage={sourcePage === "/services"}
       />
       {afterHero}
 
@@ -95,7 +96,8 @@ export function PageBuilder({
                 </>
               ) : (
                 <div className="mt-4 space-y-4 text-sm leading-7 text-[var(--ink-muted)] sm:text-base">
-                  <p>{description}</p>
+                  {/* The hero already shows the description; repeat it only when there is nothing else to say here. */}
+                  {bullets.length ? null : <p>{description}</p>}
                   {bullets.length ? (
                     <div className="grid gap-3 sm:grid-cols-2">
                       {bullets.map((bullet) => (
