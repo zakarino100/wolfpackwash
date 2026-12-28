@@ -25,7 +25,7 @@ export function PlanSection() {
               className="rounded-[1.5rem] border border-[var(--hairline)] bg-[var(--card)] px-5 py-6 text-center themed-card"
             >
               <p className="text-lg font-semibold text-[var(--ink-strong)]">{label}</p>
-              <p className="mt-1 text-xs text-[var(--ink-muted)]">per service</p>
+              <p className="mt-1 text-xs text-[var(--ink-muted)]">set for each service</p>
             </div>
           ))}
         </div>

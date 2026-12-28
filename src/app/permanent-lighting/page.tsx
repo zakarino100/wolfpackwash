@@ -23,12 +23,12 @@ export default function Page() {
         {
           title: 'Plan the roofline and the look you actually want',
           body: 'We walk the front elevation, note the roofline, peaks, and accent areas, and map out a clean permanent-lighting layout that looks built into the house instead of clipped on as an afterthought.',
-          image: '/step-images/perm-lighting.webp',
+          image: '/holiday-lighting/gallery/rgb_permanent.png',
         },
         {
           title: 'We install the system cleanly and discreetly',
           body: 'Our crew mounts commercial-grade RGB fixtures with concealed wiring and weatherproof components so the home looks sharp in the daytime and even better once the lights come on at night.',
-          image: '/step-images/holiday-lights.webp',
+          image: '/step-images/perm-lighting.webp',
         },
         {
           title: 'Run every color and schedule from your phone',

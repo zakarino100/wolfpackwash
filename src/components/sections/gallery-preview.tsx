@@ -16,8 +16,8 @@ const cards = [
     img: "/gallery-images/real-siding-side.jpg",
   },
   {
-    label: "Driveway pressure wash - stains lifted",
-    img: "/gallery-images/real-driveway.jpg",
+    label: "Gutter line cleared along the roof edge",
+    img: "/gallery-images/real-gutter-guard.jpg",
   },
 ];
 

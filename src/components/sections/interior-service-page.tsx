@@ -77,8 +77,6 @@ export function InteriorServicePage({ page, hero, gallery }: Props) {
           kicker={`${page.service} near you`}
           heading="Done right the first time."
           paragraphs={extra.intro}
-          image={page.steps[1]?.image ?? hero.desktop}
-          alt={page.steps[1]?.title ?? page.service}
         />
       ) : null}
 

@@ -22,16 +22,31 @@ export function PhotoSplit({
   kicker: string;
   heading: string;
   paragraphs: string[];
-  image: string;
-  alt: string;
+  image?: string;
+  alt?: string;
   reverse?: boolean;
 }) {
+  if (!image) {
+    return (
+      <section className="bg-[var(--surface-0)] py-16 text-[var(--ink)] sm:py-20">
+        <Reveal className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <p className={eyebrow}>{kicker}</p>
+          <h2 className={h2}>{heading}</h2>
+          <div className="mt-5 space-y-4 text-base leading-8 text-[var(--ink-muted)]">
+            {paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+    );
+  }
   return (
     <section className="bg-[var(--surface-0)] py-16 text-[var(--ink)] sm:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8">
         <Reveal className={reverse ? "lg:order-2" : ""}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={image} alt={alt} loading="lazy" className="aspect-[4/3] w-full rounded-[1.75rem] object-cover shadow-[0_24px_60px_rgba(11,18,32,0.16)]" />
+          <img src={image} alt={alt ?? ""} loading="lazy" className="aspect-[4/3] w-full rounded-[1.75rem] object-cover shadow-[0_24px_60px_rgba(11,18,32,0.16)]" />
         </Reveal>
         <Reveal delay={0.06}>
           <div>

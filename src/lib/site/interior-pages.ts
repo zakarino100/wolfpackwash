@@ -87,7 +87,7 @@ export const interiorPages = {
     },
     cards: {
       heading: "Go deeper when you need it",
-      note: "Pick your level on the form, or decide at your walkthrough.",
+      note: "Tell us which level you want when we send your quote, or decide at your walkthrough.",
       items: [
         { title: "Deep Clean", body: "Everything in the room-by-room list above." },
         { title: "Premium Deep Clean", body: "Everything in Deep Clean, plus inside the oven and inside the fridge." },
@@ -406,7 +406,7 @@ export const interiorPages = {
     },
     guarantee: "You don't pay anything until you're completely happy and satisfied with your new windows.",
     why: [
-      "We tell you which windows can wait, not just which ones to sell.",
+      "A straight answer on which windows really need replacing.",
       "A written quote before anything is ordered.",
       "Clean install with old windows hauled away and the area vacuumed.",
       "The same company cleans your windows, gutters and siding for years after.",
@@ -461,7 +461,7 @@ export const interiorGalleries = {
   ]),
   "junk-removal": gallery("junk-removal", "JUNK", [
     "Cluttered garage before a junk removal in Raleigh NC",
-    "Same garage emptied and swept clean",
+    "A garage emptied and swept clean",
     "Attic room after a cleanout, Cary NC",
     "Backyard cleared of debris, Apex NC",
     "Spare bedroom after an estate cleanout, Holly Springs NC",
