@@ -12,7 +12,7 @@ export default function Page() {
       title={pageContent.driveway.title}
       description={pageContent.driveway.description}
       sourcePage="/driveway-pressure-washing"
-      image="/hero-images/driveway-pressure-washing.webp"
+      image="/hero-images/driveway-pressure-washing-v2.webp"
       bullets={[
         'Driveways accumulate oil stains, tire marks, pollen, algae, and dark traffic buildup that make the whole front of your home look neglected.',
         'A professional pressure wash lifts stubborn stains and buildup that household hoses and detergents simply can\'t reach.',

@@ -1,5 +1,7 @@
 export const serviceOptions = [
   "House Washing",
+  "Soft Washing",
+  "Roof Washing",
   "Window Cleaning",
   "Gutter Cleaning",
   "Concrete Cleaning",

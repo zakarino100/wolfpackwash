@@ -52,8 +52,8 @@ const relatedPaths: Record<string, string[]> = {
 
 const formServiceByPath: Record<string, string> = {
   "/house-washing": "House Washing",
-  "/soft-washing": "House Washing",
-  "/roof-washing": "House Washing",
+  "/soft-washing": "Soft Washing",
+  "/roof-washing": "Roof Washing",
   "/window-cleaning": "Window Cleaning",
   "/gutter-cleaning": "Gutter Cleaning",
   "/concrete-pressure-washing": "Concrete Cleaning",

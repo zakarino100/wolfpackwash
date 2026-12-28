@@ -37,7 +37,6 @@ export default function Page() {
         },
       ]}
       gallery={[
-        { src: '/painting/painting-1.jpg', alt: 'Exterior house painting - freshly painted home in the Raleigh Triangle' },
         { src: '/painting/painting-3.jpg', alt: 'Exterior repaint - siding and trim in Cary NC' },
         { src: '/painting/painting-4.jpg', alt: 'Exterior painting project - Triangle NC home' },
         { src: '/painting/painting-5.jpg', alt: 'Freshly painted exterior siding, Apex NC' },
