@@ -4,7 +4,7 @@ import { buildMetadata } from '@/lib/site/seo';
 
 // Kept out of search until real episodes are published.
 export const metadata: Metadata = buildMetadata({
-  title: { absolute: 'Wolf Pack Wash Podcast' },
+  title: 'Wolf Pack Wash Podcast',
   description:
     'Homeowner tips and conversations about keeping your home\'s exterior clean, coming soon from Wolf Pack Wash in Raleigh NC.',
   path: '/podcast',
