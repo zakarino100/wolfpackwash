@@ -25,7 +25,6 @@ export default function Page() {
         { src: '/gallery-images/driveway-wash-v2.webp', alt: 'Driveway pressure washing - before and after results' },
         { src: '/gallery-images/house-wash-v2.webp', alt: 'House wash - vinyl siding restoration in Cary NC' },
         { src: '/gallery-images/driveway-wash.webp', alt: 'Driveway and concrete cleaning - years of buildup lifted' },
-        { src: '/gallery-images/house-wash.webp', alt: 'House washing - soft wash results on Triangle area home' },
         { src: '/gallery-images/permanent-lighting.webp', alt: 'Permanent RGB lighting installation - year-round exterior lighting' },
       ]}
     />

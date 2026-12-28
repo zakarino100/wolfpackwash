@@ -199,12 +199,12 @@ const cityPages: Partial<Record<CitySlug, CityPageContent>> = {
     ],
     proofHeading: "Proof from the Triangle",
     proofIntro:
-      "These are Triangle jobs from our gallery. House washing, a roof, gutters, and a driveway.",
+      "These are Triangle jobs from our gallery. Brick steps and a walkway, a roof, gutters, and a driveway.",
     photos: [
       {
         src: "/gallery-images/real-house-wash.webp",
-        alt: "House wash on a Triangle home",
-        caption: "House wash, Triangle",
+        alt: "Before and after: brick steps and walkway cleaned on a Triangle home",
+        caption: "Steps and walkway, Triangle",
       },
       {
         src: "/gallery-images/real-roof.webp",

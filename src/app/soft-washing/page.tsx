@@ -33,13 +33,12 @@ export default function Page() {
         {
           title: 'The home stays cleaner longer',
           body: 'Because soft washing attacks the biological growth instead of just skimming the surface, the result usually holds far longer than straight pressure washing alone.',
-          image: '/gallery-images/real-house-wash.webp',
+          image: '/step-images/clean-result.webp',
         },
       ]}
       gallery={[
         { src: '/step-images/house-wash-before.webp', alt: 'Before soft washing - siding buildup on a Triangle-area home' },
         { src: '/step-images/house-wash.webp', alt: 'Soft washing - safe low-pressure house cleaning in Raleigh NC' },
-        { src: '/gallery-images/real-house-wash.webp', alt: 'Clean home exterior after soft wash treatment in Wake County' },
         { src: '/gallery-images/real-siding-side.jpg', alt: 'Fresh exterior siding after a soft washing visit in Cary NC' },
       ]}
       faqs={[

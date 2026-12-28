@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/reveal";
 
 const cards = [
   {
-    label: "House wash - pollen and grime gone",
+    label: "Brick steps and walkway - moss and grime gone",
     img: "/gallery-images/real-house-wash.webp",
   },
   {

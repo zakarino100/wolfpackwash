@@ -37,6 +37,8 @@ export default function Page() {
         },
       ]}
       gallery={[
+        { src: '/gallery-images/real-house-wash.webp', alt: 'Before and after: brick steps and front walk cleaned in the Triangle' },
+        { src: '/gallery-images/real-driveway.jpg', alt: 'Before and after: driveway and walkway cleaned in the Triangle' },
         { src: '/step-images/sidewalk.webp', alt: 'Sidewalk pressure washing - cleaning walkways in Raleigh NC' },
         { src: '/step-images/concrete.webp', alt: 'Clean concrete sidewalk after pressure washing - Triangle area' },
         { src: '/step-images/concrete.webp', alt: 'Removing algae and stains from walkways in Wake County' },

@@ -23,22 +23,21 @@ export default function Page() {
         {
           title: 'Choose the look before the season gets crowded',
           body: 'We talk through the roofline, trees, garland, and the style you want so the install feels intentional, not like a last-minute string of lights tossed up on the house.',
-          image: '/step-images/holiday-lights.webp',
+          image: '/holiday-lighting/gallery/concept-colonial.png',
         },
         {
           title: 'We design and install everything professionally',
           body: 'Our crew installs your holiday lighting cleanly and safely - rooflines, trees, bushes, and any other features you want highlighted.',
-          image: '/step-images/crew-arrives.webp',
+          image: '/step-images/holiday-lights.webp',
         },
         {
           title: 'Enjoy the season without the hassle',
           body: 'Your home looks great all season long. When the holidays are over, we come back and remove everything cleanly - no leftover hardware, no storage headaches.',
-          image: '/step-images/perm-lighting.webp',
+          image: '/holiday-lighting/gallery/seasonal-front.jpg',
         },
       ]}
       gallery={[
         { src: '/step-images/holiday-lights.webp', alt: 'Professional holiday light installation on home in Raleigh NC' },
-        { src: '/step-images/crew-arrives.webp', alt: 'Holiday lighting crew on site for a Triangle-area install' },
         { src: '/step-images/perm-lighting.webp', alt: 'Holiday lighting on roofline - Cary NC' },
         { src: '/hero-images/holiday-lights.webp', alt: 'Finished holiday lighting display on a Wake County home exterior' },
       ]}

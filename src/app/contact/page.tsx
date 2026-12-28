@@ -32,7 +32,7 @@ export default function Page() {
         {
           title: 'Lock in the date',
           body: 'Approve the quote, pick a date, and we handle the rest. Show up day-of to a crew that\'s on time and ready to work.',
-          image: '/step-images/crew-arrives.webp',
+          image: '/step-images/house-wash.webp',
         },
       ]}
     />

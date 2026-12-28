@@ -51,6 +51,16 @@ export function PageBuilder({
   const details = serviceDetails[sourcePage];
   const allFaqs = details ? [...faqs, ...details.faqs] : faqs;
   const isService = servicePaths.has(sourcePage);
+  // The results gallery shows only photos the page hasn't already shown in the hero or the
+  // steps, each once, and only when at least two are left.
+  const shown = new Set([image, ...steps.map((step) => step.image)].filter(Boolean));
+  const seen = new Set<string>();
+  const freshGallery = gallery.filter((item) => {
+    if (shown.has(item.src) || seen.has(item.src)) return false;
+    seen.add(item.src);
+    return true;
+  });
+  const resultsGallery = freshGallery.length >= 2 ? freshGallery : [];
 
   return (
     <>
@@ -119,7 +129,7 @@ export function PageBuilder({
         </div>
       </section>
 
-      <ServiceGallery items={gallery} />
+      <ServiceGallery items={resultsGallery} />
 
       {details ? <IncludedCards heading={`What every ${eyebrow.toLowerCase()} visit includes`} items={details.included} /> : null}
       {details ? <SignsBand heading={`When your home needs ${eyebrow.toLowerCase()}`} signs={details.signs} /> : null}

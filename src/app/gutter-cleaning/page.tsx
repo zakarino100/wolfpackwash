@@ -40,7 +40,6 @@ export default function Page() {
         { src: '/gallery-images/real-gutter.webp', alt: 'Gutter cleaning - removing debris and leaves in Raleigh NC' },
         { src: '/gallery-images/real-gutter-guard.jpg', alt: 'Gutter line inspected and cleaned along the roof edge in the Triangle area' },
         { src: '/step-images/gutter.webp', alt: 'Clearing and flushing gutters and downspouts - Triangle NC' },
-        { src: '/gallery-images/real-house-wash.webp', alt: 'Clean home exterior after gutter and house washing - Wake County NC' },
       ]}
       faqs={[
         {

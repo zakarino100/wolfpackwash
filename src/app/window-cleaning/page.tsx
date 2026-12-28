@@ -40,7 +40,6 @@ export default function Page() {
         { src: '/gallery-images/window-cleaning.webp', alt: 'Professional window cleaning - streak-free glass in Raleigh NC' },
         { src: '/step-images/window.webp', alt: 'Window cleaning in progress on a Triangle-area home' },
         { src: '/gallery-images/real-siding-side.jpg', alt: 'Clean exterior windows and siding on a Raleigh area home' },
-        { src: '/gallery-images/real-house-wash.webp', alt: 'Brightened home exterior after a wash and window cleaning visit in Cary NC' },
       ]}
       faqs={[
         {
