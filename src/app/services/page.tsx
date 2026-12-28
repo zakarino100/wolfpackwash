@@ -17,7 +17,7 @@ export default function Page() {
       image="/hero-images/house-washing.webp"
       bullets={[
         'House washing and soft washing - the safe, effective way to remove pollen, algae, and grime from any siding type.',
-        'Window cleaning, gutter cleaning, and concrete pressure washing - bundle multiple services for the best value and complete results in one visit.',
+        'Window cleaning, gutter cleaning, and concrete pressure washing - get several services quoted in one request and finished in one visit.',
         'Deck, driveway, fence, and sidewalk pressure washing - every surface on the exterior, handled by one reliable team.',
         'Holiday light installation and permanent RGB lighting - professional installs that make your home stand out year-round.',
       ]}

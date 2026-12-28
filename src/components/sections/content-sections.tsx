@@ -130,7 +130,7 @@ export function ContactSection({ sourcePage = "/" }: { sourcePage?: string }) {
             </p>
             <div className="mt-6 grid gap-3 text-sm text-[var(--ink-muted)]">
               <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--card)] px-4 py-4 themed-card">Quick response - most quotes come back the same day</div>
-              <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--card)] px-4 py-4 themed-card">Bundle services and save - we cover the whole exterior</div>
+              <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--card)] px-4 py-4 themed-card">Get several services quoted in one request - we cover the whole exterior</div>
               <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--card)] px-4 py-4 themed-card">Flexible scheduling built around your timeline</div>
             </div>
           </div>
