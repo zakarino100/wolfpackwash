@@ -4,7 +4,7 @@ import { buildMetadata } from '@/lib/site/seo';
 
 // Kept out of search until the training content is published.
 export const metadata: Metadata = buildMetadata({
-  title: 'WolfPack Training Academy | Wolf Pack Wash',
+  title: { absolute: 'WolfPack Training Academy | Wolf Pack Wash' },
   description:
     'Training and education from Wolf Pack Wash in Raleigh NC, coming soon. Need a service now? Request your free quote.',
   path: '/wolfpack-training-academy',
