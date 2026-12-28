@@ -89,10 +89,14 @@ export async function submitQuoteToSwell(
       signal: AbortSignal.timeout(TIMEOUT_MS),
       cache: "no-store",
     });
-    const data = (await res.json().catch(() => ({}))) as { ok?: boolean; leadId?: number; error?: string };
+    const data = (await res.json().catch(() => ({}))) as { ok?: boolean; leadId?: unknown; error?: string };
+    // Swell's lead ids are Postgres bigints, which its database driver returns as strings,
+    // so accept a positive whole number in either form.
+    const raw = data.leadId;
+    const leadId = typeof raw === "number" ? raw : typeof raw === "string" && /^[1-9]\d{0,15}$/.test(raw) ? Number(raw) : NaN;
     // Only a saved lead counts: Swell answers ok with a lead id once the row exists.
-    const ok = res.ok && data.ok === true && typeof data.leadId === "number";
-    return { configured: true, ok, status: res.status, leadId: data.leadId, error: ok ? undefined : data.error };
+    const ok = res.ok && data.ok === true && Number.isSafeInteger(leadId) && leadId > 0;
+    return { configured: true, ok, status: res.status, leadId: ok ? leadId : undefined, error: ok ? undefined : data.error };
   } catch (err) {
     return { configured: true, ok: false, error: err instanceof Error ? err.name : "request failed" };
   }
