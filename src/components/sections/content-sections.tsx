@@ -60,7 +60,7 @@ export function ServiceHighlights() {
 
 export function ConversionBand() {
   return (
-    <section className="bg-[var(--surface-1)] py-16 text-[var(--ink)] sm:py-20">
+    <section className="bg-[var(--surface-1)] px-4 py-16 text-[var(--ink)] sm:px-6 sm:py-20 lg:px-8">
       <div className="mx-auto grid max-w-7xl gap-8 rounded-[2rem] border border-[var(--hairline)] bg-[var(--card)] px-6 py-8 shadow-[0_28px_80px_rgba(11,18,32,0.08)] sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center themed-card">
         <Reveal>
           <div>
