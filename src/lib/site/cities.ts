@@ -199,7 +199,7 @@ const cityPages: Partial<Record<CitySlug, CityPageContent>> = {
     ],
     proofHeading: "Proof from the Triangle",
     proofIntro:
-      "These are Triangle jobs from our gallery. Brick steps and a walkway, a roof, gutters, and a driveway.",
+      "These are Triangle jobs from our gallery. Brick steps and a walkway, siding, gutters, and a driveway.",
     photos: [
       {
         src: "/gallery-images/real-house-wash.webp",
@@ -207,9 +207,9 @@ const cityPages: Partial<Record<CitySlug, CityPageContent>> = {
         caption: "Steps and walkway, Triangle",
       },
       {
-        src: "/gallery-images/real-roof.webp",
-        alt: "Roof soft wash on a Triangle home",
-        caption: "Roof soft wash, Triangle",
+        src: "/gallery-images/real-siding-side.jpg",
+        alt: "Clean siding after a soft wash on a Triangle home",
+        caption: "Siding soft wash, Triangle",
       },
       {
         src: "/gallery-images/real-gutter.webp",

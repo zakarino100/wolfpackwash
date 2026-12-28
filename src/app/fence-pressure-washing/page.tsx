@@ -23,7 +23,7 @@ export default function Page() {
         {
           title: 'Spot the fence before the green buildup takes over',
           body: 'Most fence washes start the same way: green streaks, black spotting, and a fence that makes the whole yard feel older than it is. We look at the material, the condition, and the sections that need the most attention first.',
-          image: '/step-images/choose-service.webp',
+          image: '/step-images/get-quote.webp',
         },
         {
           title: 'We clean it with the right pressure for the material',

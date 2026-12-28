@@ -12,8 +12,8 @@ const cards = [
     img: "/gallery-images/real-gutter.webp",
   },
   {
-    label: "Roof soft wash - black streaks lifted",
-    img: "/gallery-images/real-roof.webp",
+    label: "Siding soft wash - clean and bright",
+    img: "/gallery-images/real-siding-side.jpg",
   },
   {
     label: "Driveway pressure wash - stains lifted",

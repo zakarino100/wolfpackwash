@@ -33,7 +33,7 @@ export default function Page() {
         {
           title: 'The home feels brighter immediately',
           body: 'Once the glass is clean, more light comes in, the views sharpen up, and the entire exterior reads cleaner from the street.',
-          image: '/gallery-images/real-siding-side.jpg',
+          image: '/step-images/clean-result.webp',
         },
       ]}
       gallery={[

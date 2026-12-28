@@ -211,7 +211,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
   "/driveway-pressure-washing": {
     h1: "Driveway Cleaning in Raleigh, NC",
     intro: [
-      "Your driveway is one of the first things people see. Tire marks, dirt and mildew build up fast in the Triangle humidity.",
+      "Tire marks, dirt and mildew build up fast on a driveway in the Triangle humidity.",
       "We pressure wash it back to a clean, even finish so the front of your home looks sharp.",
     ],
     included: [

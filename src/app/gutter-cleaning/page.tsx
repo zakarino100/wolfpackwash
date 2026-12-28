@@ -23,7 +23,7 @@ export default function Page() {
         {
           title: 'Catch the overflow before it stains and rots',
           body: 'When gutters clog, water rolls over the edge and starts attacking fascia, siding, mulch beds, and foundations. We help you fix it before the next heavy rain turns it into a bigger repair.',
-          image: '/gallery-images/real-gutter.webp',
+          image: '/step-images/gutter.webp',
         },
         {
           title: 'We clear, flush, and verify the full run',
@@ -33,7 +33,7 @@ export default function Page() {
         {
           title: 'Your roofline drains clean again',
           body: 'The result is simple: cleaner gutters, proper flow, and a home that is better protected the next time Raleigh gets one of those hard afternoon storms.',
-          image: '/step-images/gutter.webp',
+          image: '/gallery-images/real-gutter.webp',
         },
       ]}
       gallery={[

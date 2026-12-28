@@ -23,7 +23,7 @@ export default function Page() {
         {
           title: 'Spot the grime before deck season starts',
           body: 'When pollen, algae, and weathering take over, the whole outdoor space feels neglected. We help you catch it before spring parties and summer cookouts roll around.',
-          image: '/step-images/choose-service.webp',
+          image: '/step-images/get-quote.webp',
         },
         {
           title: 'We clean it with the right pressure for the material',

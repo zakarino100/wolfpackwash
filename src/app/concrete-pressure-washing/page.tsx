@@ -23,7 +23,7 @@ export default function Page() {
         {
           title: 'See the staining before guests do',
           body: 'Dark traffic lanes, algae, and oil marks are usually the first thing people notice when they pull up. We help you decide which concrete surfaces need the biggest reset first.',
-          image: '/gallery-images/real-driveway.jpg',
+          image: '/step-images/driveway-before.webp',
         },
         {
           title: 'We pre-treat and surface clean the slab',
