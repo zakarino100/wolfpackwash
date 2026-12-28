@@ -21,6 +21,7 @@ const routes: RouteConfig[] = [
   { path: "/fence-pressure-washing", priority: 0.85, changeFrequency: "monthly" },
   { path: "/sidewalk-pressure-washing", priority: 0.85, changeFrequency: "monthly" },
   { path: "/fence-deck-cleaning", priority: 0.90, changeFrequency: "monthly" },
+  { path: "/exterior-painting", priority: 0.88, changeFrequency: "monthly" },
   { path: "/roof-washing", priority: 0.92, changeFrequency: "monthly" },
   { path: "/holiday-lights-installation", priority: 0.88, changeFrequency: "monthly" },
   { path: "/permanent-lighting", priority: 0.88, changeFrequency: "monthly" },
@@ -31,8 +32,6 @@ const routes: RouteConfig[] = [
   { path: "/commercial", priority: 0.82, changeFrequency: "monthly" },
   { path: "/about-us", priority: 0.80, changeFrequency: "monthly" },
   { path: "/blog", priority: 0.80, changeFrequency: "weekly" },
-  { path: "/podcast", priority: 0.60, changeFrequency: "monthly" },
-  { path: "/wolfpack-training-academy", priority: 0.60, changeFrequency: "monthly" },
   { path: "/privacy-policy", priority: 0.30, changeFrequency: "yearly" },
   { path: "/terms-of-service", priority: 0.30, changeFrequency: "yearly" },
 ];

@@ -1,5 +1,9 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getBlogPost, blogPosts } from '@/lib/site/blog';
+import { JsonLd } from '@/components/seo/json-ld';
+import { buildMetadata } from '@/lib/site/seo';
+import { siteConfig } from '@/lib/site/config';
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -7,6 +11,13 @@ type BlogPostPageProps = {
 
 export async function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getBlogPost(slug);
+  if (!post) return {};
+  return buildMetadata({ title: post.title, description: post.description, path: `/blog/${post.slug}` });
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
@@ -17,8 +28,19 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    mainEntityOfPage: new URL(`/blog/${post.slug}`, siteConfig.domain).toString(),
+    author: { '@type': 'Organization', name: siteConfig.name },
+    publisher: { '@type': 'Organization', name: siteConfig.name },
+  };
+
   return (
     <article className="bg-[#07111b] py-20 text-white sm:py-28">
+      <JsonLd data={articleJsonLd} />
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#C81920]">{post.category}</p>
         <h1 className="mt-4 text-4xl font-semibold leading-tight sm:text-5xl">{post.title}</h1>

@@ -7,33 +7,18 @@ type SEOInput = {
   path: string;
   keywords?: string[];
   ogImage?: string;
+  noindex?: boolean;
 };
 
-const defaultKeywords = [
-  "Wolf Pack Wash",
-  "house washing Raleigh NC",
-  "soft washing Raleigh NC",
-  "pressure washing Raleigh NC",
-  "exterior cleaning Raleigh",
-  "window cleaning Raleigh NC",
-  "gutter cleaning Raleigh NC",
-  "pressure washing Cary NC",
-  "pressure washing Apex NC",
-  "pressure washing Holly Springs NC",
-  "Wake County exterior cleaning",
-  "Triangle NC pressure washing",
-  "exterior cleaning Triangle area",
-];
-
-export function buildMetadata({ title, description, path, keywords = [], ogImage }: SEOInput): Metadata {
+export function buildMetadata({ title, description, path, ogImage, noindex = false }: SEOInput): Metadata {
   const url = new URL(path, siteConfig.domain).toString();
-  const mergedKeywords = [...new Set([...defaultKeywords, ...keywords])];
+  // Titles that already name the brand skip the layout's "| Wolf Pack Wash" template, so the brand shows once.
+  const pageTitle: Metadata["title"] = title.includes(siteConfig.name) ? { absolute: title } : title;
   const image = ogImage ?? "/logos/wpw-og.png";
 
   return {
-    title,
+    title: pageTitle,
     description,
-    keywords: mergedKeywords,
     alternates: {
       canonical: url,
     },
@@ -60,10 +45,10 @@ export function buildMetadata({ title, description, path, keywords = [], ogImage
       images: [image],
     },
     robots: {
-      index: true,
+      index: !noindex,
       follow: true,
       googleBot: {
-        index: true,
+        index: !noindex,
         follow: true,
         "max-video-preview": -1,
         "max-image-preview": "large",
@@ -150,7 +135,7 @@ export function buildServiceJsonLd({
       telephone: siteConfig.phoneDisplay,
     },
     areaServed: "Raleigh, Cary, Apex, Holly Springs, and Wake County NC",
-    serviceType: "Home Services",
+    serviceType: name,
   };
 }
 

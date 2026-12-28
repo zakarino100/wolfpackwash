@@ -2,39 +2,25 @@ import type { Metadata } from 'next';
 import { PageBuilder } from '@/components/ui/page-builder';
 import { buildMetadata } from '@/lib/site/seo';
 
+// Kept out of search until the training content is published.
 export const metadata: Metadata = buildMetadata({
-  title: 'WolfPack Training Academy | Home Services Training and Education',
+  title: 'WolfPack Training Academy | Wolf Pack Wash',
   description:
-    'Explore WolfPack Training Academy content for training, learning, and future education resources tied to the Wolf Pack Wash brand.',
+    'Training and education from Wolf Pack Wash in Raleigh NC, coming soon. Need a service now? Request your free quote.',
   path: '/wolfpack-training-academy',
-  keywords: ['WolfPack Training Academy', 'pressure washing training', 'exterior cleaning training'],
+  noindex: true,
 });
 
 export default function Page() {
   return (
     <PageBuilder
       eyebrow="WolfPack Training Academy"
-      title="Training, learning, and brand education without losing the legacy route."
-      description="This page preserves the existing WolfPack Training Academy slug so migration does not drop current search value, while leaving room for future recruiting, training, or educational content tied to the brand."
+      title="Training and education from Wolf Pack Wash, coming soon."
+      description="This page will hold training and learning resources from Wolf Pack Wash. It's on the way. Need a service in the meantime? Request a free quote and we'll get back to you fast."
       sourcePage="/wolfpack-training-academy"
       bullets={[
-        'Preserve the legacy training academy slug so existing SEO value is not abandoned during the rebuild.',
-        'Keep the page broad enough to support future training, recruiting, or educational content if the brand wants it later.',
-        'Make the page feel credible and intentional rather than like a broken leftover route from the old site.',
-      ]}
-      steps={[
-        {
-          title: 'Use the route to preserve continuity',
-          body: 'The first job of this page is protecting the legacy URL so the rebuild does not drop existing search equity.',
-        },
-        {
-          title: 'Create room for future educational content',
-          body: 'If Wolf Pack Wash expands training, recruiting, or educational resources, this page can evolve cleanly instead of starting from zero later.',
-        },
-        {
-          title: 'Connect the route back into the main brand',
-          body: 'The page should still feel like part of the overall Wolf Pack Wash ecosystem, with clear paths back to services and trust-building content.',
-        },
+        'Training and learning resources from the Wolf Pack Wash team.',
+        'Need a service now? Request a free quote.',
       ]}
     />
   );
