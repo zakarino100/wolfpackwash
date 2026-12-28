@@ -54,7 +54,7 @@ const trustBadges = [
   "Same-Day Quotes",
 ];
 
-/** The A1-style "Select Your Service" picker: dropdown -> opens the funnel modal. */
+/** The hero request picker: "How can we help?" dropdown -> opens the funnel modal. */
 function ServicePicker() {
   const { openFunnel } = useFunnel();
   const [service, setService] = useState<string>("");
@@ -62,16 +62,16 @@ function ServicePicker() {
   return (
     <div className="w-full max-w-md rounded-2xl border border-[var(--hairline)] bg-[var(--card-strong)] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.18)] themed-card">
       <p className="mb-2 text-xs font-semibold uppercase tracking-[0.24em] text-[var(--accent)]">
-        Select Your Service
+        How can we help?
       </p>
       <div className="flex flex-col gap-2.5 sm:flex-row">
         <select
           value={service}
           onChange={(e) => setService(e.target.value)}
           className="w-full rounded-xl border border-[var(--hairline)] bg-[var(--surface-1)] px-4 py-3 text-sm text-[var(--ink)] outline-none transition focus:border-[var(--accent)]"
-          aria-label="Select a service"
+          aria-label="Choose a service"
         >
-          <option value="">What do you need cleaned?</option>
+          <option value="">Choose a service</option>
           {serviceOptions.map((s) => (
             <option key={s} value={s}>
               {s}
