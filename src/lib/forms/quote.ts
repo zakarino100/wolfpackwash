@@ -27,6 +27,10 @@ export type QuoteRequest = {
   utmCampaign?: string;
   utmContent?: string;
   utmTerm?: string;
+  /** Google Ads click id from the landing address. */
+  gclid?: string;
+  /** Meta ad click id from the landing address. */
+  fbclid?: string;
   landingPage?: string;
   sessionId?: string;
 };

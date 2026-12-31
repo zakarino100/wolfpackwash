@@ -8,6 +8,7 @@ import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { ScrollToTop } from "@/components/ui/scroll-to-top";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buildLocalBusinessJsonLd } from "@/lib/site/seo";
+import { AttributionCapture } from "@/components/analytics/attribution-capture";
 import { ThemeProvider, ThemeNoFlashScript } from "@/components/theme/theme-provider";
 import { FunnelProvider } from "@/components/funnel/funnel-context";
 
@@ -94,6 +95,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full">
         <ThemeProvider />
+        <AttributionCapture />
         <JsonLd data={buildLocalBusinessJsonLd()} />
         <ScrollToTop />
         <FunnelProvider>

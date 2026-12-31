@@ -66,6 +66,8 @@ export function swellIntakeBody(payload: QuoteRequest) {
     utm_campaign: payload.utmCampaign,
     utm_content: payload.utmContent,
     utm_term: payload.utmTerm,
+    gclid: payload.gclid || undefined,
+    fbclid: payload.fbclid || undefined,
   };
 }
 

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { QuoteRequest } from "@/lib/forms/quote";
 import { serviceOptions } from "@/lib/site/lead-form-options";
+import { storedAttribution } from "@/lib/attribution";
 
 /**
  * Short request form for any page. Opens with "How can we help?" and the same
@@ -18,14 +19,6 @@ declare global {
 
 const MARKETING_LABEL =
   "Text me first dibs on open slots and seasonal deals. Optional. Not required to get your quote. Automated marketing texts, msg & data rates may apply, reply STOP anytime.";
-
-function readStoredUtms(): Record<string, string> {
-  try {
-    return JSON.parse(sessionStorage.getItem("wpw_utms") || "{}") as Record<string, string>;
-  } catch {
-    return {};
-  }
-}
 
 function sessionId(): string {
   const key = "wpw_sid";
@@ -61,7 +54,6 @@ export function QuickRequestForm({ service = "", id, className = "", bare = fals
     const fullName = String(data.get("name") || "").trim();
     const [firstName, ...rest] = fullName.split(/\s+/);
     const marketing = data.get("marketingOptIn") === "on";
-    const utms = readStoredUtms();
 
     const payload: QuoteRequest = {
       firstName: firstName || "",
@@ -76,11 +68,7 @@ export function QuickRequestForm({ service = "", id, className = "", bare = fals
       landingPage: sessionStorage.getItem("wpw_landing") || window.location.pathname,
       referrer: document.referrer,
       sessionId: sessionId(),
-      utmSource: utms["utm_source"] || undefined,
-      utmMedium: utms["utm_medium"] || undefined,
-      utmCampaign: utms["utm_campaign"] || undefined,
-      utmContent: utms["utm_content"] || undefined,
-      utmTerm: utms["utm_term"] || undefined,
+      ...storedAttribution(),
     };
 
     setStatus("sending");

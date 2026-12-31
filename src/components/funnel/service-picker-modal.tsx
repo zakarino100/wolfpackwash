@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useFunnel } from "./funnel-context";
 import { serviceOptions, recurringFrequencyOptions } from "@/lib/site/lead-form-options";
 import type { QuoteRequest } from "@/lib/forms/quote";
+import { storedAttribution } from "@/lib/attribution";
 
 type Step = 0 | 1 | 2;
 
@@ -37,16 +38,6 @@ function getOrCreateSessionId(): string {
     sessionStorage.setItem(key, sid);
   }
   return sid;
-}
-
-function getStoredUtms(): Record<string, string> {
-  if (typeof window === "undefined") return {};
-  try {
-    const stored = sessionStorage.getItem("wpw_utms");
-    return stored ? JSON.parse(stored) : {};
-  } catch {
-    return {};
-  }
 }
 
 export function ServicePickerModal() {
@@ -115,7 +106,6 @@ export function ServicePickerModal() {
     if (!canAdvance) return;
     setStatus("submitting");
 
-    const utms = getStoredUtms();
     const recurringServices =
       form.schedule === "recurring"
         ? form.services.filter((s) => form.recurring[s]).map((s) => ({ service: s, frequency: form.recurring[s] }))
@@ -147,11 +137,7 @@ export function ServicePickerModal() {
       landingPage: typeof window !== "undefined" ? sessionStorage.getItem("wpw_landing") || window.location.pathname : "/",
       referrer: typeof document !== "undefined" ? document.referrer : "",
       sessionId: getOrCreateSessionId(),
-      utmSource: utms["utm_source"] || undefined,
-      utmMedium: utms["utm_medium"] || undefined,
-      utmCampaign: utms["utm_campaign"] || undefined,
-      utmContent: utms["utm_content"] || undefined,
-      utmTerm: utms["utm_term"] || undefined,
+      ...storedAttribution(),
     };
 
     try {
