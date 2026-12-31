@@ -311,6 +311,11 @@ export function ServicePickerModal() {
                                       />
                                     </div>
                                   ))}
+                                  {!form.services.some((s) => form.recurring[s]) && (
+                                    <p className="text-xs font-medium text-[#E8464D]" role="status">
+                                      Pick how often for at least one service to continue.
+                                    </p>
+                                  )}
                                 </>
                               )}
                             </div>

@@ -269,7 +269,7 @@ export function CityLanding({ city }: { city: PublishedCity }) {
         </div>
       </section>
 
-      <section className="bg-[var(--surface-0)] py-16 text-[var(--ink)] sm:py-20" id="quote">
+      <section className="bg-[var(--surface-0)] px-4 py-16 text-[var(--ink)] sm:px-6 sm:py-20 lg:px-8" id="quote">
         <div className="mx-auto max-w-7xl rounded-[2rem] border border-[#C81920]/25 bg-[linear-gradient(135deg,rgba(200,25,32,0.16),rgba(200,25,32,0.03))] px-6 py-10 text-center shadow-[0_28px_80px_rgba(11,18,32,0.1)] sm:px-8">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#C81920]">Next step</p>
