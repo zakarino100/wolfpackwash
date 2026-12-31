@@ -37,7 +37,6 @@ export default function Page() {
         },
       ]}
       gallery={[
-        { src: '/gallery-images/real-house-wash.webp', alt: 'House washing - removing pollen and algae from siding in Raleigh NC' },
         { src: '/gallery-images/house-wash-v2.webp', alt: 'Soft wash results on a clean home exterior - Triangle NC' },
         { src: '/gallery-images/house-wash-v3.webp', alt: 'Before and after house washing in Cary NC' },
         { src: '/step-images/house-wash.webp', alt: 'Professional exterior soft washing results - Wake County NC' },

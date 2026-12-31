@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/reveal";
 
 const cards = [
   {
-    label: "House wash - pollen and grime gone",
+    label: "Brick steps and walkway - moss and grime gone",
     img: "/gallery-images/real-house-wash.webp",
   },
   {
@@ -12,12 +12,12 @@ const cards = [
     img: "/gallery-images/real-gutter.webp",
   },
   {
-    label: "Roof soft wash - black streaks lifted",
-    img: "/gallery-images/real-roof.webp",
+    label: "Siding soft wash - clean and bright",
+    img: "/gallery-images/real-siding-side.jpg",
   },
   {
-    label: "Driveway pressure wash - stains lifted",
-    img: "/gallery-images/real-driveway.jpg",
+    label: "Gutter line cleared along the roof edge",
+    img: "/gallery-images/real-gutter-guard.jpg",
   },
 ];
 

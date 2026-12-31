@@ -100,7 +100,7 @@ function PieChart3D({ inView }: { inView: boolean }) {
           }}>
             <span style={{ fontSize: 10, color: "var(--ink-faint)", letterSpacing: "0.08em", textTransform: "uppercase" }}>Avg.</span>
             <span style={{ fontSize: 21, fontWeight: 700, color: "#C81920", lineHeight: 1.15 }}>
-              {(SATISFACTION * progress).toFixed(1)}%
+              {SATISFACTION.toFixed(1)}%
             </span>
           </div>
         </div>

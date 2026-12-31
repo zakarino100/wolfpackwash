@@ -23,12 +23,12 @@ export default function Page() {
         {
           title: 'Spot the fence before the green buildup takes over',
           body: 'Most fence washes start the same way: green streaks, black spotting, and a fence that makes the whole yard feel older than it is. We look at the material, the condition, and the sections that need the most attention first.',
-          image: '/step-images/fence.webp',
+          image: '/step-images/get-quote.webp',
         },
         {
           title: 'We clean it with the right pressure for the material',
           body: 'Our crew uses the proper wash method for wood, vinyl, or composite so we strip off the algae, dirt, and mildew without chewing up the surface or raising the grain.',
-          image: '/step-images/crew-arrives.webp',
+          image: '/step-images/fence.webp',
         },
         {
           title: 'The yard looks sharper without the cost of replacement',
@@ -38,7 +38,6 @@ export default function Page() {
       ]}
       gallery={[
         { src: '/step-images/fence.webp', alt: 'Fence pressure washing - restoring wood and vinyl fences in Raleigh NC' },
-        { src: '/step-images/crew-arrives.webp', alt: 'Fence cleaning crew arriving for an exterior wash visit in the Triangle' },
         { src: '/step-images/clean-result.webp', alt: 'Clean fence line and brighter backyard after pressure washing service' },
         { src: '/step-images/clean-result.webp', alt: 'Fence cleaning results - Wake County NC' },
       ]}

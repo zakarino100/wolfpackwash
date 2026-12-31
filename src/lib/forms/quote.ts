@@ -4,18 +4,18 @@ export type QuoteRequest = {
   address: string;
   services: string[];
   frequency?: string;
+  /** Services the customer wants repeated, each with its own frequency. */
+  recurringServices?: { service: string; frequency: string }[];
   stories?: string;
   approxSqft?: string;
   phone: string;
   email?: string;
   notes?: string;
-  /** Which services repeat and how often. */
-  recurringServices?: { service: string; frequency: string }[];
   /** The visitor's own words, if the form asks for them. */
   message?: string;
   /** Preferred time, e.g. "This week". */
   timing?: string;
-  /** Form-specific answers, label to value. */
+  /** Form-specific answers, label to value, e.g. { "Home size": "Up to 2,000 sq ft" }. */
   details?: Record<string, string>;
   /** The optional marketing texts box. */
   marketingOptIn?: boolean;
@@ -27,6 +27,10 @@ export type QuoteRequest = {
   utmCampaign?: string;
   utmContent?: string;
   utmTerm?: string;
+  /** Google Ads click id from the landing address. */
+  gclid?: string;
+  /** Meta ad click id from the landing address. */
+  fbclid?: string;
   landingPage?: string;
   sessionId?: string;
 };

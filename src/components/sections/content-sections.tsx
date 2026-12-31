@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/ui/reveal";
 import { siteConfig } from "@/lib/site/config";
 import { QuoteCta } from "@/components/funnel/quote-cta";
+import { QuickRequestForm } from "@/components/sections/quick-request-form";
 
 export function ServiceHighlights() {
   const items = [
@@ -59,7 +60,7 @@ export function ServiceHighlights() {
 
 export function ConversionBand() {
   return (
-    <section className="bg-[var(--surface-1)] py-16 text-[var(--ink)] sm:py-20">
+    <section className="bg-[var(--surface-1)] px-4 py-16 text-[var(--ink)] sm:px-6 sm:py-20 lg:px-8">
       <div className="mx-auto grid max-w-7xl gap-8 rounded-[2rem] border border-[var(--hairline)] bg-[var(--card)] px-6 py-8 shadow-[0_28px_80px_rgba(11,18,32,0.08)] sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center themed-card">
         <Reveal>
           <div>
@@ -82,9 +83,9 @@ export function ConversionBand() {
   );
 }
 
-export function CtaBand() {
+export function CtaBand({ withForm = false }: { withForm?: boolean } = {}) {
   return (
-    <section className="bg-[var(--surface-0)] py-16 text-[var(--ink)] sm:py-20">
+    <section className="bg-[var(--surface-0)] px-4 py-16 text-[var(--ink)] sm:px-6 sm:py-20 lg:px-8">
       <div className="mx-auto max-w-7xl rounded-[2rem] border border-[#C81920]/25 bg-[linear-gradient(135deg,rgba(200,25,32,0.16),rgba(200,25,32,0.03))] px-6 py-10 text-center shadow-[0_28px_80px_rgba(11,18,32,0.1)] sm:px-8">
         <Reveal>
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#C81920]">Ready to get started?</p>
@@ -92,6 +93,11 @@ export function CtaBand() {
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[var(--ink-muted)] sm:text-base">
             Pick your services and we'll get back to you the same day with pricing and availability. No pressure, no runaround.
           </p>
+          {withForm ? (
+            <div className="mx-auto mt-8 max-w-md">
+              <QuickRequestForm />
+            </div>
+          ) : (
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <QuoteCta className="inline-flex rounded-full bg-[#C81920] px-6 py-3 text-sm font-semibold text-white shadow-[0_16px_40px_rgba(200,25,32,0.30)] transition duration-200 hover:bg-[#a8141a] hover:shadow-[0_20px_48px_rgba(200,25,32,0.38)] active:scale-[0.99]">
               {siteConfig.primaryCta.label}
@@ -103,6 +109,7 @@ export function CtaBand() {
               {siteConfig.secondaryCta.label}
             </Link>
           </div>
+          )}
         </Reveal>
       </div>
     </section>
@@ -119,11 +126,11 @@ export function ContactSection({ sourcePage = "/" }: { sourcePage?: string }) {
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--accent)]">Get your free quote</p>
             <h2 className="mt-3 text-3xl font-semibold text-[var(--ink-strong)] sm:text-4xl">Tell us what you need and we'll handle the rest.</h2>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--ink-muted)] sm:text-base">
-              Tap below to open our quick quote builder. Pick your services, drop your address, and we'll reach out the same day with pricing and next steps.
+              Pick your service, add your address, and we'll reach out the same day with your quote and next steps.
             </p>
             <div className="mt-6 grid gap-3 text-sm text-[var(--ink-muted)]">
               <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--card)] px-4 py-4 themed-card">Quick response - most quotes come back the same day</div>
-              <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--card)] px-4 py-4 themed-card">Bundle services and save - we cover the whole exterior</div>
+              <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--card)] px-4 py-4 themed-card">Get several services quoted in one request - we cover the whole exterior</div>
               <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--card)] px-4 py-4 themed-card">Flexible scheduling built around your timeline</div>
             </div>
           </div>
@@ -139,12 +146,10 @@ export function ContactSection({ sourcePage = "/" }: { sourcePage?: string }) {
             <div>
               <h3 className="text-2xl font-semibold text-[var(--ink-strong)]">Request your free quote</h3>
               <p className="mt-2 text-sm leading-7 text-[var(--ink-muted)]">
-                Our 3-step quote builder takes about 30 seconds. No pushy sales - just fast, honest pricing.
+                Tell us what you need and where. No pushy sales, just a fast, honest quote.
               </p>
             </div>
-            <QuoteCta className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#C81920] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_16px_40px_rgba(200,25,32,0.30)] transition duration-200 hover:bg-[#a8141a] active:scale-[0.99] sm:w-auto">
-              Start my free quote
-            </QuoteCta>
+            <QuickRequestForm bare />
             <a
               href={siteConfig.phoneHref}
               className="text-sm font-semibold text-[var(--ink)] underline-offset-4 hover:underline"

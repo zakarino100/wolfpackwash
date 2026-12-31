@@ -207,7 +207,7 @@ export default function ReviewsPage() {
         </div>
       </section>
 
-      <CtaBand />
+      <CtaBand withForm />
     </>
   );
 }

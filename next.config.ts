@@ -9,8 +9,9 @@ const nextConfig: NextConfig = {
   ],
   images: {
     formats: ["image/avif", "image/webp"],
-    deviceSizes: [390, 640, 768, 1024, 1280, 1600, 1920],
-    imageSizes: [64, 128, 256, 384],
+    deviceSizes: [390, 480, 640, 768, 1024, 1280, 1600, 1920],
+    imageSizes: [64, 96, 128, 256, 384],
+    qualities: [60, 75],
     minimumCacheTTL: 31536000,
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
@@ -22,6 +23,8 @@ const nextConfig: NextConfig = {
     return [
       // Meta lead forms use this legacy privacy URL.
       { source: "/privacy", destination: "/privacy-policy", permanent: true },
+      // The Exterior Care Plan page is retired: any service can be made recurring in the quote form.
+      { source: "/maintenance-plan", destination: "/services", permanent: true },
       // Legacy WordPress numeric post IDs → home
       { source: "/:id(\\d+)", destination: "/", permanent: true },
       // Old blog posts → blog

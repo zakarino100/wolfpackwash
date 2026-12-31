@@ -7,9 +7,9 @@ export const pageContent = {
   },
   services: {
     eyebrow: "Our Services",
-    title: "Exterior cleaning services built to make your property look better fast.",
+    title: "Home services built to make your property look better fast.",
     description:
-      "From house washing and window cleaning to concrete pressure washing and holiday lighting, Wolf Pack Wash handles every part of your home's exterior. Pick one service or bundle several - we make it easy to get everything done in one visit.",
+      "From house washing, windows and concrete to house cleaning, painting and holiday lighting, Wolf Pack Wash handles your home inside and out. Pick one service or bundle several - we make it easy to get everything done in one visit.",
   },
   residential: {
     eyebrow: "Residential Cleaning",

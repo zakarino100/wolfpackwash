@@ -47,6 +47,31 @@ const cards: Record<string, { href: string; body: string; image: string }> = {
     body: "Permanent RGB exterior lighting that keeps your home looking dialed in 365 days a year - any color, any occasion.",
     image: "/service-images/permanent-lighting.webp",
   },
+  "House Cleaning": {
+    href: "/house-cleaning",
+    body: "Interior cleaning for kitchens, baths and living spaces, one time or on a schedule.",
+    image: "/images/services/house-cleaning/CLEAN-HERO.webp",
+  },
+  "Interior Painting": {
+    href: "/interior-painting",
+    body: "Rooms, ceilings, trim and doors painted cleanly, with furniture moved and floors covered.",
+    image: "/images/services/interior-painting/PAINT-HERO.webp",
+  },
+  "Staining": {
+    href: "/staining",
+    body: "Decks, fences and front doors cleaned, prepped and stained to last through Carolina sun and rain.",
+    image: "/images/services/staining/STAIN-HERO.webp",
+  },
+  "Junk Removal": {
+    href: "/junk-removal",
+    body: "We haul away furniture, clutter and yard debris so you get your space back.",
+    image: "/images/services/junk-removal/JUNK-HERO.webp",
+  },
+  "Window Replacement": {
+    href: "/window-replacement",
+    body: "New, energy-efficient windows for your home, installed by a local team.",
+    image: "/images/services/window-replacement/WIN-HERO.webp",
+  },
 };
 
 export function ServiceGrid() {
@@ -55,7 +80,7 @@ export function ServiceGrid() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--accent)]">Our services</p>
-          <h2 className="mt-3 text-3xl font-semibold text-[var(--ink-strong)] sm:text-4xl">Everything your home's exterior needs - under one roof.</h2>
+          <h2 className="mt-3 text-3xl font-semibold text-[var(--ink-strong)] sm:text-4xl">Everything your home needs, inside and out, under one roof.</h2>
           <p className="mt-4 text-sm leading-7 text-[var(--ink-muted)] sm:text-base">
             Pick one service or bundle several. We keep the quote process fast and the scheduling flexible so you can get it done without the hassle.
           </p>
@@ -68,7 +93,7 @@ export function ServiceGrid() {
               <Link
                 key={service}
                 href={card?.href ?? "/services"}
-                className="group relative flex min-h-[240px] flex-col justify-end overflow-hidden rounded-3xl border border-[var(--hairline)] transition duration-300 hover:-translate-y-0.5 hover:border-[#C81920]/60 hover:shadow-[0_12px_36px_rgba(200,25,32,0.22)]"
+                className="group relative flex min-h-[280px] flex-col justify-end overflow-hidden rounded-3xl border border-[var(--hairline)] transition duration-300 hover:-translate-y-0.5 hover:border-[#C81920]/60 hover:shadow-[0_12px_36px_rgba(200,25,32,0.22)]"
               >
                 {card?.image && (
                   <img
@@ -78,13 +103,13 @@ export function ServiceGrid() {
                     loading="lazy"
                   />
                 )}
-                <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,17,27,0.96)_0%,rgba(7,17,27,0.70)_45%,rgba(7,17,27,0.18)_100%)]" />
+                <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,17,27,0.86)_0%,rgba(7,17,27,0.5)_38%,rgba(7,17,27,0)_68%)]" />
                 <div className="relative p-5">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-lg font-semibold leading-snug text-white">{service}</h3>
+                    <h3 className="text-lg font-semibold leading-snug text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">{service}</h3>
                     <span className="mt-0.5 shrink-0 text-[#C81920] transition duration-200 group-hover:translate-x-1">→</span>
                   </div>
-                  <p className="mt-2 text-sm leading-6 text-white/80">
+                  <p className="mt-2 text-sm leading-6 text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">
                     {card?.body ?? "Get the job done right with a clear quote and fast scheduling."}
                   </p>
                 </div>

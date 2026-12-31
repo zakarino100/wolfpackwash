@@ -21,6 +21,7 @@ function buildHealthyHomePayload(payload: QuoteRequest) {
     landing_page: payload.landingPage || null,
     referrer: payload.referrer || null,
     frequency: payload.frequency || null,
+    recurring_services: payload.recurringServices?.length ? payload.recurringServices : null,
     session_id: payload.sessionId || null,
     source_brand: "wolf_pack_wash",
   };

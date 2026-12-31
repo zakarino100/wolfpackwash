@@ -8,17 +8,22 @@ import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { ScrollToTop } from "@/components/ui/scroll-to-top";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buildLocalBusinessJsonLd } from "@/lib/site/seo";
+import { AttributionCapture } from "@/components/analytics/attribution-capture";
 import { ThemeProvider, ThemeNoFlashScript } from "@/components/theme/theme-provider";
 import { FunnelProvider } from "@/components/funnel/funnel-context";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
+  preload: false,
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -28,30 +33,11 @@ export const metadata: Metadata = {
     template: "%s | Wolf Pack Wash",
   },
   description:
-    "Wolf Pack Wash is the Triangle's trusted exterior cleaning company. House washing, soft washing, window cleaning, gutter cleaning, concrete, driveway, deck, fence, sidewalk pressure washing, holiday lights, and permanent lighting in Raleigh, Cary, Apex, Holly Springs, and Wake County NC. Same-day quotes.",
-  keywords: [
-    "Wolf Pack Wash",
-    "softwash Raleigh NC",
-    "house washing Raleigh NC",
-    "soft washing Raleigh",
-    "pressure washing Raleigh NC",
-    "exterior cleaning Raleigh",
-    "window cleaning Raleigh NC",
-    "gutter cleaning Raleigh NC",
-    "pressure washing Cary NC",
-    "pressure washing Apex NC",
-    "pressure washing Holly Springs NC",
-    "Wake County exterior cleaning",
-    "Triangle NC pressure washing",
-    "driveway pressure washing Raleigh",
-    "deck cleaning Raleigh NC",
-    "holiday light installation Raleigh NC",
-    "permanent lighting Raleigh NC",
-  ],
+    "House washing, soft washing, windows, gutters, concrete and lighting in Raleigh, Cary, Apex and Holly Springs NC. Request your free quote today.",
   icons: {
-    icon: [{ url: "/logos/wpw-emblem.png", type: "image/png" }],
-    shortcut: ["/logos/wpw-emblem.png"],
-    apple: [{ url: "/logos/wpw-emblem.png" }],
+    icon: [{ url: "/logos/wpw-touch.png", type: "image/png" }],
+    shortcut: ["/logos/wpw-touch.png"],
+    apple: [{ url: "/logos/wpw-touch.png" }],
   },
   openGraph: {
     title: "Wolf Pack Wash | The Triangle's Best Softwash & Home Services",
@@ -91,9 +77,6 @@ export const metadata: Metadata = {
   verification: {
     google: "",
   },
-  alternates: {
-    canonical: "https://wolfpackwashnc.com",
-  },
 };
 
 export default function RootLayout({
@@ -112,6 +95,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full">
         <ThemeProvider />
+        <AttributionCapture />
         <JsonLd data={buildLocalBusinessJsonLd()} />
         <ScrollToTop />
         <FunnelProvider>

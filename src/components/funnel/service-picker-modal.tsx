@@ -3,8 +3,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useFunnel } from "./funnel-context";
-import { serviceOptions, frequencyOptions } from "@/lib/site/lead-form-options";
+import { serviceOptions, recurringFrequencyOptions } from "@/lib/site/lead-form-options";
 import type { QuoteRequest } from "@/lib/forms/quote";
+import { storedAttribution } from "@/lib/attribution";
 
 type Step = 0 | 1 | 2;
 
@@ -14,7 +15,10 @@ const storyOptions = ["1 story", "2 stories", "3+ stories"] as const;
 
 const emptyForm = {
   services: [] as string[],
-  frequency: "",
+  /** "one-time" or "recurring"; empty until the visitor picks. */
+  schedule: "" as "" | "one-time" | "recurring",
+  /** Frequency per service the visitor wants repeated. */
+  recurring: {} as Record<string, string>,
   address: "",
   stories: "",
   approxSqft: "",
@@ -34,16 +38,6 @@ function getOrCreateSessionId(): string {
     sessionStorage.setItem(key, sid);
   }
   return sid;
-}
-
-function getStoredUtms(): Record<string, string> {
-  if (typeof window === "undefined") return {};
-  try {
-    const stored = sessionStorage.getItem("wpw_utms");
-    return stored ? JSON.parse(stored) : {};
-  } catch {
-    return {};
-  }
 }
 
 export function ServicePickerModal() {
@@ -83,11 +77,26 @@ export function ServicePickerModal() {
       services: c.services.includes(service)
         ? c.services.filter((s) => s !== service)
         : [...c.services, service],
+      recurring: Object.fromEntries(Object.entries(c.recurring).filter(([s]) => s !== service || !c.services.includes(service))),
     }));
   }
 
+  function setRecurring(service: string, frequency: string) {
+    setForm((c) => {
+      const next = { ...c.recurring };
+      if (frequency) next[service] = frequency;
+      else delete next[service];
+      return { ...c, recurring: next };
+    });
+  }
+
   const canAdvance = useMemo(() => {
-    if (step === 0) return form.services.length > 0;
+    if (step === 0)
+      return (
+        form.services.length > 0 &&
+        form.schedule !== "" &&
+        (form.schedule === "one-time" || form.services.some((s) => form.recurring[s]))
+      );
     if (step === 1) return form.address.trim().length > 3 && form.stories.length > 0;
     if (step === 2) return Boolean(form.firstName && form.lastName && form.phone.trim().length >= 7);
     return false;
@@ -97,8 +106,14 @@ export function ServicePickerModal() {
     if (!canAdvance) return;
     setStatus("submitting");
 
-    const utms = getStoredUtms();
+    const recurringServices =
+      form.schedule === "recurring"
+        ? form.services.filter((s) => form.recurring[s]).map((s) => ({ service: s, frequency: form.recurring[s] }))
+        : [];
     const detailBits = [
+      recurringServices.length
+        ? `Recurring: ${recurringServices.map((r) => `${r.service} (${r.frequency})`).join(", ")}`
+        : "One-time service",
       form.stories && `Stories: ${form.stories}`,
       form.approxSqft && `Approx sqft: ${form.approxSqft}`,
       form.notes && `Notes: ${form.notes}`,
@@ -109,22 +124,20 @@ export function ServicePickerModal() {
       lastName: form.lastName,
       address: form.address,
       services: form.services,
-      frequency: form.frequency || undefined,
+      frequency: recurringServices.length ? "Recurring" : "One-Time",
+      recurringServices: recurringServices.length ? recurringServices : undefined,
       stories: form.stories || undefined,
       approxSqft: form.approxSqft || undefined,
       phone: form.phone,
       email: form.email || undefined,
       notes: detailBits.join(" | ") || undefined,
+      message: form.notes || undefined,
       source: "wolf_pack_wash_service_funnel",
       pagePath: typeof window !== "undefined" ? window.location.pathname : "/",
       landingPage: typeof window !== "undefined" ? sessionStorage.getItem("wpw_landing") || window.location.pathname : "/",
       referrer: typeof document !== "undefined" ? document.referrer : "",
       sessionId: getOrCreateSessionId(),
-      utmSource: utms["utm_source"] || undefined,
-      utmMedium: utms["utm_medium"] || undefined,
-      utmCampaign: utms["utm_campaign"] || undefined,
-      utmContent: utms["utm_content"] || undefined,
-      utmTerm: utms["utm_term"] || undefined,
+      ...storedAttribution(),
     };
 
     try {
@@ -153,7 +166,7 @@ export function ServicePickerModal() {
           transition={{ duration: 0.2 }}
           aria-modal="true"
           role="dialog"
-          aria-label="Select your service"
+          aria-label="How can we help?"
         >
           <div
             className="absolute inset-0 bg-black/70 backdrop-blur-sm"
@@ -186,7 +199,7 @@ export function ServicePickerModal() {
               </div>
 
               <h2 className="mt-2 text-xl font-semibold text-[var(--ink-strong)]">
-                {status === "success" ? "You're all set" : "Select your service"}
+                {status === "success" ? "You're all set" : "How can we help?"}
               </h2>
 
               {/* Progress bar */}
@@ -230,7 +243,7 @@ export function ServicePickerModal() {
                     {step === 0 && (
                       <div>
                         <p className="mb-3 text-sm text-[var(--ink-muted)]">
-                          Pick everything you want cleaned. Bundle more and we sharpen the price.
+                          Pick the service you need. You can choose more than one.
                         </p>
                         <div className="grid grid-cols-2 gap-2">
                           {serviceOptions.map((service) => {
@@ -252,14 +265,61 @@ export function ServicePickerModal() {
                             );
                           })}
                         </div>
-                        <div className="mt-4">
-                          <FieldLabel>How often? (optional)</FieldLabel>
-                          <Select
-                            value={form.frequency}
-                            onChange={(v) => setForm((c) => ({ ...c, frequency: v }))}
-                            placeholder="One-time or recurring"
-                            options={[...frequencyOptions]}
-                          />
+                        <div className="mt-5">
+                          <FieldLabel>One-time or recurring?</FieldLabel>
+                          <div className="grid grid-cols-2 gap-2">
+                            {([
+                              ["one-time", "One-time"],
+                              ["recurring", "Recurring"],
+                            ] as const).map(([value, label]) => {
+                              const active = form.schedule === value;
+                              return (
+                                <button
+                                  key={value}
+                                  type="button"
+                                  aria-pressed={active}
+                                  onClick={() => setForm((c) => ({ ...c, schedule: value }))}
+                                  className={[
+                                    "rounded-xl border px-3 py-3 text-sm font-semibold transition",
+                                    active
+                                      ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--ink-strong)]"
+                                      : "border-[var(--hairline)] bg-[var(--card)] text-[var(--ink-muted)] hover:border-[var(--accent)]/40",
+                                  ].join(" ")}
+                                >
+                                  {label}
+                                </button>
+                              );
+                            })}
+                          </div>
+                          {form.schedule === "recurring" && (
+                            <div className="mt-3 space-y-2">
+                              {form.services.length === 0 ? (
+                                <p className="text-xs text-[var(--ink-faint)]">Pick a service above first.</p>
+                              ) : (
+                                <>
+                                  <p className="text-xs text-[var(--ink-muted)]">
+                                    Choose how often for each service you want repeated. Leave a service on one-time if it doesn&apos;t need to repeat.
+                                  </p>
+                                  {form.services.map((service) => (
+                                    <div key={service} className="grid grid-cols-[1fr_1.1fr] items-center gap-2">
+                                      <span className="text-sm text-[var(--ink-strong)]">{service}</span>
+                                      <Select
+                                        value={form.recurring[service] ?? ""}
+                                        onChange={(v) => setRecurring(service, v)}
+                                        placeholder="One-time"
+                                        options={[...recurringFrequencyOptions]}
+                                      />
+                                    </div>
+                                  ))}
+                                  {!form.services.some((s) => form.recurring[s]) && (
+                                    <p className="text-xs font-medium text-[#E8464D]" role="status">
+                                      Pick how often for at least one service to continue.
+                                    </p>
+                                  )}
+                                </>
+                              )}
+                            </div>
+                          )}
                         </div>
                       </div>
                     )}

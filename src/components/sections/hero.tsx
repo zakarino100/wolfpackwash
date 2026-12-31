@@ -54,7 +54,7 @@ const trustBadges = [
   "Same-Day Quotes",
 ];
 
-/** The A1-style "Select Your Service" picker: dropdown -> opens the funnel modal. */
+/** The hero request picker: "How can we help?" dropdown -> opens the funnel modal. */
 function ServicePicker() {
   const { openFunnel } = useFunnel();
   const [service, setService] = useState<string>("");
@@ -62,16 +62,16 @@ function ServicePicker() {
   return (
     <div className="w-full max-w-md rounded-2xl border border-[var(--hairline)] bg-[var(--card-strong)] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.18)] themed-card">
       <p className="mb-2 text-xs font-semibold uppercase tracking-[0.24em] text-[var(--accent)]">
-        Select Your Service
+        How can we help?
       </p>
       <div className="flex flex-col gap-2.5 sm:flex-row">
         <select
           value={service}
           onChange={(e) => setService(e.target.value)}
           className="w-full rounded-xl border border-[var(--hairline)] bg-[var(--surface-1)] px-4 py-3 text-sm text-[var(--ink)] outline-none transition focus:border-[var(--accent)]"
-          aria-label="Select a service"
+          aria-label="Choose a service"
         >
-          <option value="">What do you need cleaned?</option>
+          <option value="">Choose a service</option>
           {serviceOptions.map((s) => (
             <option key={s} value={s}>
               {s}
@@ -93,22 +93,45 @@ function ServicePicker() {
   );
 }
 
+/** True on tablet and desktop screens when the visitor has not asked for less motion or data. */
+function useShowVideo() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 768px)").matches;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    setShow(wide && !calm && !conn?.saveData);
+  }, []);
+  return show;
+}
+
 export function Hero() {
+  const showVideo = useShowVideo();
   return (
     <section className="relative isolate overflow-hidden bg-[#07111b] text-white">
-      {/* Hero background video (pulled from the original Replit build) */}
-      <video
-        className="absolute inset-0 h-full w-full object-cover"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        poster="/gallery-images/real-house-wash.webp"
-      >
-        <source src="/hero-video.mp4" type="video/mp4" />
-      </video>
-      <div className="absolute inset-0 bg-gradient-to-br from-[#07111b]/78 via-[#07111b]/55 to-[#07111b]/35" />
+      {/* Hero background: a light poster image loads first; the video only loads on larger screens. */}
+      <Image
+        src="/hero-images/hero-video-poster.webp"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="absolute inset-0 object-cover"
+      />
+      {showVideo && (
+        <video
+          className="absolute inset-0 h-full w-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/hero-images/hero-video-poster.webp"
+        >
+          <source src="/hero-video.mp4" type="video/mp4" />
+        </video>
+      )}
+      <div className="absolute inset-0 bg-[#07111b]/55 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#07111b]/72 lg:via-[#07111b]/30 lg:to-transparent" />
 
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 px-4 pb-14 pt-24 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:px-8 lg:pb-20 lg:pt-28">
         {/* Left: copy + funnel */}

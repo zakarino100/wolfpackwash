@@ -38,8 +38,8 @@ export function Footer() {
             <Link href="/contact" className="transition hover:text-[var(--ink)]">
               Get a free quote
             </Link>
-            <Link href="/maintenance-plan" className="transition hover:text-[var(--ink)]">
-              Explore Exterior Care Plan
+            <Link href="/services" className="transition hover:text-[var(--ink)]">
+              All services
             </Link>
           </div>
         </div>

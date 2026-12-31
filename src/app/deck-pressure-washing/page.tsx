@@ -23,7 +23,7 @@ export default function Page() {
         {
           title: 'Spot the grime before deck season starts',
           body: 'When pollen, algae, and weathering take over, the whole outdoor space feels neglected. We help you catch it before spring parties and summer cookouts roll around.',
-          image: '/gallery-images/real-porch-deck.jpg',
+          image: '/step-images/get-quote.webp',
         },
         {
           title: 'We clean it with the right pressure for the material',
@@ -33,14 +33,12 @@ export default function Page() {
         {
           title: 'Your outdoor space is ready to use again',
           body: 'The finished result is a cleaner, safer surface that makes the backyard feel inviting again instead of like another project you have been putting off.',
-          image: '/gallery-images/real-house-wash.webp',
+          image: '/gallery-images/real-porch-deck.jpg',
         },
       ]}
       gallery={[
         { src: '/gallery-images/real-porch-deck.jpg', alt: 'Deck and front porch cleaning candidate on a Triangle-area home' },
         { src: '/step-images/deck.webp', alt: 'Deck pressure washing - restoring outdoor living space in Raleigh NC' },
-        { src: '/gallery-images/real-house-wash.webp', alt: 'Freshened exterior and outdoor living space after cleaning in Wake County' },
-        { src: '/gallery-images/window-cleaning.webp', alt: 'Bright exterior details after a full exterior refresh on a Cary NC home' },
       ]}
       faqs={[
         {

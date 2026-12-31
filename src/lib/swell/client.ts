@@ -53,7 +53,10 @@ export function swellIntakeBody(payload: QuoteRequest) {
     timing: payload.timing || undefined,
     details,
     marketing_opt_in: typeof payload.marketingOptIn === "boolean" ? payload.marketingOptIn : undefined,
-    message: payload.message || payload.notes || undefined,
+    // Only the visitor's own words. The forms also pack stories, timing and the
+    // opt-in into `notes` for the older destinations; those already travel as
+    // their own fields here, so sending notes too would repeat them in Swell.
+    message: payload.message || undefined,
     form: formName(payload.source),
     page_url: payload.pagePath,
     landing_page: payload.landingPage,
@@ -63,6 +66,8 @@ export function swellIntakeBody(payload: QuoteRequest) {
     utm_campaign: payload.utmCampaign,
     utm_content: payload.utmContent,
     utm_term: payload.utmTerm,
+    gclid: payload.gclid || undefined,
+    fbclid: payload.fbclid || undefined,
   };
 }
 

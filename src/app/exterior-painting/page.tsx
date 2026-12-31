@@ -37,9 +37,7 @@ export default function Page() {
         },
       ]}
       gallery={[
-        { src: '/painting/painting-1.jpg', alt: 'Exterior house painting - freshly painted home in the Raleigh Triangle' },
         { src: '/painting/painting-3.jpg', alt: 'Exterior repaint - siding and trim in Cary NC' },
-        { src: '/painting/painting-4.jpg', alt: 'Exterior painting project - Triangle NC home' },
         { src: '/painting/painting-5.jpg', alt: 'Freshly painted exterior siding, Apex NC' },
         { src: '/painting/painting-6.jpg', alt: 'Exterior house painters Raleigh NC - completed repaint' },
         { src: '/painting/painting-7.jpg', alt: 'Front door and trim repaint, Holly Springs NC' },

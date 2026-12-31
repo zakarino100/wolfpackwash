@@ -3,7 +3,7 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/site/config";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Wolf Pack Wash",
+  title: { absolute: "Terms of Service | Wolf Pack Wash" },
   description: "Terms of service for Wolf Pack Wash exterior cleaning services in Raleigh, NC.",
   robots: { index: true, follow: false },
   alternates: { canonical: "https://wolfpackwashnc.com/terms-of-service" },
@@ -124,7 +124,7 @@ export default function TermsOfServicePage() {
               You can request a free lighting estimate without opting into texts. The optional estimate text preference applies only to the requested estimate and related scheduling. It does not sign you up for marketing texts. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help.
             </p>
             <p className="mt-3">
-              For quote requests other than lighting, providing your phone number and submitting a quote request means you consent to receive SMS messages from {COMPANY}
+              For quote requests other than lighting, providing your phone number and submitting a quote request means you consent to receive SMS messages from {COMPANY}{" "}
               regarding your service inquiry, appointment scheduling, confirmations, and follow-up.
               You may opt out at any time by replying <strong className="text-white">STOP</strong>. Message and data rates may apply.
             </p>

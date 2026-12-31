@@ -23,7 +23,7 @@ export default function Page() {
         {
           title: 'Tell us about the property',
           body: 'Submit the quick form with your property details and cleaning needs. We work with property managers, storefront owners, and commercial operators.',
-          image: '/step-images/crew-arrives.webp',
+          image: '/step-images/choose-service.webp',
         },
         {
           title: 'We scope the work and schedule efficiently',

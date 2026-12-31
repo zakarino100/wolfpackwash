@@ -1,58 +1,61 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site/config";
 
+type ArticleSeo = {
+  publishedTime: string;
+  modifiedTime: string;
+  authors?: string[];
+  tags?: string[];
+};
+
 type SEOInput = {
   title: string;
   description: string;
   path: string;
   keywords?: string[];
   ogImage?: string;
+  ogImageAlt?: string;
+  article?: ArticleSeo;
+  noindex?: boolean;
 };
 
-const defaultKeywords = [
-  "Wolf Pack Wash",
-  "house washing Raleigh NC",
-  "soft washing Raleigh NC",
-  "pressure washing Raleigh NC",
-  "exterior cleaning Raleigh",
-  "window cleaning Raleigh NC",
-  "gutter cleaning Raleigh NC",
-  "pressure washing Cary NC",
-  "pressure washing Apex NC",
-  "pressure washing Holly Springs NC",
-  "Wake County exterior cleaning",
-  "Triangle NC pressure washing",
-  "exterior cleaning Triangle area",
-];
-
-export function buildMetadata({ title, description, path, keywords = [], ogImage }: SEOInput): Metadata {
+export function buildMetadata({ title, description, path, ogImage, ogImageAlt, article, noindex = false }: SEOInput): Metadata {
   const url = new URL(path, siteConfig.domain).toString();
-  const mergedKeywords = [...new Set([...defaultKeywords, ...keywords])];
+  // Titles that already name the brand skip the layout's "| Wolf Pack Wash" template, so the brand shows once.
+  const pageTitle: Metadata["title"] = title.includes(siteConfig.name) ? { absolute: title } : title;
   const image = ogImage ?? "/logos/wpw-og.png";
-
-  return {
+  const imageAlt = ogImageAlt ?? title;
+  const images = ogImage
+    ? [{ url: image, alt: imageAlt }]
+    : [{ url: image, width: 1200, height: 630, alt: imageAlt }];
+  const openGraphBase = {
     title,
     description,
-    keywords: mergedKeywords,
+    url,
+    siteName: siteConfig.name,
+    images,
+    locale: "en_US",
+  };
+
+  return {
+    title: pageTitle,
+    description,
     alternates: {
       canonical: url,
     },
-    openGraph: {
-      title,
-      description,
-      url,
-      siteName: siteConfig.name,
-      images: [
-        {
-          url: image,
-          width: 1200,
-          height: 630,
-          alt: title,
+    openGraph: article
+      ? {
+          ...openGraphBase,
+          type: "article",
+          publishedTime: article.publishedTime,
+          modifiedTime: article.modifiedTime,
+          authors: article.authors,
+          tags: article.tags,
+        }
+      : {
+          ...openGraphBase,
+          type: "website",
         },
-      ],
-      locale: "en_US",
-      type: "website",
-    },
     twitter: {
       card: "summary_large_image",
       title,
@@ -60,10 +63,10 @@ export function buildMetadata({ title, description, path, keywords = [], ogImage
       images: [image],
     },
     robots: {
-      index: true,
+      index: !noindex,
       follow: true,
       googleBot: {
-        index: true,
+        index: !noindex,
         follow: true,
         "max-video-preview": -1,
         "max-image-preview": "large",
@@ -116,7 +119,6 @@ export function buildLocalBusinessJsonLd() {
         { "@type": "Offer", itemOffered: { "@type": "Service", name: "Sidewalk Pressure Washing", url: `${siteConfig.domain}/sidewalk-pressure-washing` } },
         { "@type": "Offer", itemOffered: { "@type": "Service", name: "Holiday Light Installation", url: `${siteConfig.domain}/holiday-lights-installation` } },
         { "@type": "Offer", itemOffered: { "@type": "Service", name: "Permanent RGB Lighting", url: `${siteConfig.domain}/permanent-lighting` } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Exterior Care Plan", url: `${siteConfig.domain}/maintenance-plan` } },
         { "@type": "Offer", itemOffered: { "@type": "Service", name: "Fence & Deck Cleaning", url: `${siteConfig.domain}/fence-deck-cleaning` } },
         { "@type": "Offer", itemOffered: { "@type": "Service", name: "Roof Washing", url: `${siteConfig.domain}/roof-washing` } },
       ],
@@ -150,8 +152,105 @@ export function buildServiceJsonLd({
       telephone: siteConfig.phoneDisplay,
     },
     areaServed: "Raleigh, Cary, Apex, Holly Springs, and Wake County NC",
-    serviceType: "Home Services",
+    serviceType: name,
   };
+}
+
+const cityJsonLdBlockedKeys = new Set([
+  "aggregateRating",
+  "currenciesAccepted",
+  "hasOfferCatalog",
+  "highPrice",
+  "lowPrice",
+  "offerCount",
+  "offers",
+  "paymentAccepted",
+  "price",
+  "priceRange",
+  "priceSpecification",
+  "ratingCount",
+  "ratingValue",
+  "review",
+  "reviews",
+  "reviewCount",
+]);
+
+function assertCityJsonLdHasNoPriceOrRating(value: unknown): void {
+  if (Array.isArray(value)) {
+    for (const item of value) assertCityJsonLdHasNoPriceOrRating(item);
+    return;
+  }
+  if (!value || typeof value !== "object") return;
+  for (const [key, child] of Object.entries(value)) {
+    if (cityJsonLdBlockedKeys.has(key)) {
+      throw new Error(`City JSON-LD must not include "${key}"`);
+    }
+    assertCityJsonLdHasNoPriceOrRating(child);
+  }
+}
+
+export function buildCityJsonLd({
+  name,
+  description,
+  path,
+  cityName,
+  serviceType,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  cityName: string;
+  serviceType: string;
+}) {
+  const url = new URL(path, siteConfig.domain).toString();
+  const businessId = `${url}#business`;
+  const data = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+        "@id": businessId,
+        name: siteConfig.name,
+        url: siteConfig.domain,
+        telephone: siteConfig.phoneDisplay,
+        image: `${siteConfig.domain}/logos/wpw-og.png`,
+        logo: `${siteConfig.domain}/logos/wpw-emblem.png`,
+        description,
+        areaServed: {
+          "@type": "City",
+          name: cityName,
+          containedInPlace: {
+            "@type": "State",
+            name: "North Carolina",
+          },
+        },
+        sameAs: [
+          "https://www.facebook.com/wolfpackwashnc",
+          "https://www.instagram.com/wolfpackwashnc",
+        ],
+      },
+      {
+        "@type": "Service",
+        name,
+        serviceType,
+        description,
+        url,
+        areaServed: {
+          "@type": "City",
+          name: `${cityName}, NC`,
+        },
+        provider: {
+          "@type": "LocalBusiness",
+          "@id": businessId,
+          name: siteConfig.name,
+          url: siteConfig.domain,
+          telephone: siteConfig.phoneDisplay,
+        },
+      },
+    ],
+  };
+  assertCityJsonLdHasNoPriceOrRating(data);
+  return data;
 }
 
 export function buildFaqJsonLd(faqs: { q: string; a: string }[]) {

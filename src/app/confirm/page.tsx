@@ -102,7 +102,7 @@ export default function ConfirmPage() {
             <div className="text-3xl mb-3">👋</div>
             <h1 className="text-xl font-bold mb-1">Hey {data.name}!</h1>
             <p className="text-white/60 text-sm mb-6">
-              Matthew from Wolf Pack Wash here. Ready to lock in your service?
+              Wolf Pack Wash here. Ready to lock in your service?
               {data.honoredPrice && (
                 <span className="block mt-2 text-yellow-400 font-semibold">
                   We're honoring last year's price — no increases.
@@ -171,7 +171,7 @@ export default function ConfirmPage() {
             <div className="text-4xl mb-3">✅</div>
             <h1 className="text-xl font-bold mb-2">You're on the schedule!</h1>
             <p className="text-white/60 text-sm">
-              Matthew will text you to confirm your exact date and time.
+              We'll text you to confirm your exact date and time.
               Looking forward to seeing you.
             </p>
             <p className="mt-4 text-white/30 text-xs">Wolf Pack Wash · (984) 600-7038</p>

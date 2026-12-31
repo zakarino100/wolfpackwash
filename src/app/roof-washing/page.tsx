@@ -23,7 +23,7 @@ export default function Page() {
         {
           title: 'Catch the streaking before it ages the roof',
           body: 'Those black streaks are not just cosmetic. They are algae growth working against the shingles, and the longer they sit, the older the whole home looks from the street.',
-          image: '/gallery-images/real-roof.webp',
+          image: '/step-images/house-wash-before.webp',
         },
         {
           title: 'We soft wash it the safe way',
@@ -33,14 +33,11 @@ export default function Page() {
         {
           title: 'The roof looks newer and lasts longer',
           body: 'The finished roof looks cleaner immediately, and more importantly, you stop the biological growth that was chewing away at the shingles underneath.',
-          image: '/gallery-images/real-house-wash.webp',
+          image: '/step-images/clean-result.webp',
         },
       ]}
       gallery={[
-        { src: '/gallery-images/real-roof.webp', alt: 'Roof washing - removing algae and black streaks from shingles in Raleigh NC' },
         { src: '/step-images/roof-wash.webp', alt: 'Soft washing a roof to kill algae and lichen - Triangle NC' },
-        { src: '/gallery-images/real-house-wash.webp', alt: 'Clean home exterior after roof soft wash - Wake County NC' },
-        { src: '/gallery-images/house-wash-v2.webp', alt: 'Professional roof and exterior soft washing - Cary NC' },
       ]}
       faqs={[
         {

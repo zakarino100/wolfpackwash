@@ -42,7 +42,11 @@ export const siteConfig = {
         { label: "Sidewalk Pressure Washing", href: "/sidewalk-pressure-washing" },
         { label: "Holiday Lights", href: "/holiday-lights-installation" },
         { label: "Permanent Lighting", href: "/permanent-lighting" },
-        { label: "Exterior Care Plan", href: "/maintenance-plan" },
+        { label: "House Cleaning", href: "/house-cleaning" },
+        { label: "Interior Painting", href: "/interior-painting" },
+        { label: "Staining", href: "/staining" },
+        { label: "Junk Removal", href: "/junk-removal" },
+        { label: "Window Replacement", href: "/window-replacement" },
       ],
     },
     { label: "Gallery", href: "/gallery" },
@@ -61,25 +65,10 @@ export const siteConfig = {
     "Concrete Cleaning",
     "Holiday Lights",
     "Permanent Lighting",
+    "House Cleaning",
+    "Interior Painting",
+    "Staining",
+    "Junk Removal",
+    "Window Replacement",
   ],
-  recurringPlan: {
-    name: "Exterior Care Plan",
-    tiers: [
-      {
-        name: "Starter",
-        positioning: "Low-friction entry point",
-        highlights: ["Seasonal maintenance reminders", "Member-only pricing access", "Easy annual upkeep"],
-      },
-      {
-        name: "Preferred",
-        positioning: "Best value for most homes",
-        highlights: ["Priority scheduling", "Broader service savings", "Built for repeat exterior upkeep"],
-      },
-      {
-        name: "Signature",
-        positioning: "Premium care and priority treatment",
-        highlights: ["Top-tier scheduling priority", "Highest service savings", "White-glove recurring care"],
-      },
-    ],
-  },
 } as const;

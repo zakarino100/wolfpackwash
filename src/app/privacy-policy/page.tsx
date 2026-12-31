@@ -3,7 +3,7 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/site/config";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Wolf Pack Wash",
+  title: { absolute: "Privacy Policy | Wolf Pack Wash" },
   description: "Privacy policy for Wolf Pack Wash exterior cleaning services in Raleigh, NC.",
   robots: { index: true, follow: false },
   alternates: { canonical: "https://wolfpackwashnc.com/privacy-policy" },
@@ -85,8 +85,13 @@ export default function PrivacyPolicyPage() {
               number or submitting a form alone does not authorize marketing texts. Consent is not a condition of purchase.
             </p>
             <p className="mt-3">
-              For forms other than the lighting form, submitting a quote request or providing your phone number on our website means you consent to receive SMS messages from {COMPANY}
+              For forms other than the lighting form, submitting a quote request or providing your phone number on our website means you consent to receive SMS messages from {COMPANY}{" "}
               related to your service inquiry, appointment scheduling, and follow-up communications.
+            </p>
+            <p className="mt-3">
+              Our service page forms and short request forms include an optional box for marketing texts about open slots and
+              seasonal deals. You can request a quote without checking it. Checking it lets {COMPANY} send you automated marketing
+              texts. Leaving it unchecked does not affect texts or calls about your request.
             </p>
             <p className="mt-3">
               Message frequency varies. Standard message and data rates may apply. You may opt out at any time by replying <strong className="text-white">STOP</strong> to

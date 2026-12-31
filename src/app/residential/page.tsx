@@ -51,7 +51,7 @@ export default function Page() {
         },
         {
           q: 'Do you offer recurring service plans for homeowners?',
-          a: 'Yes - our Exterior Care Plan puts your home on a recurring maintenance schedule with priority scheduling and member pricing. It\'s the best option for homeowners who want consistent results without having to call every season.',
+          a: 'Yes. Any service can be recurring. When you request a quote, choose recurring service, pick which services repeat and how often for each one.',
         },
       ]}
     />

@@ -23,7 +23,7 @@ export default function Page() {
         {
           title: 'See the staining before guests do',
           body: 'Dark traffic lanes, algae, and oil marks are usually the first thing people notice when they pull up. We help you decide which concrete surfaces need the biggest reset first.',
-          image: '/gallery-images/real-driveway.jpg',
+          image: '/step-images/driveway-before.webp',
         },
         {
           title: 'We pre-treat and surface clean the slab',
@@ -38,6 +38,7 @@ export default function Page() {
       ]}
       gallery={[
         { src: '/gallery-images/real-driveway.jpg', alt: 'Concrete pressure washing - driveway cleaning in Raleigh NC' },
+        { src: '/gallery-images/real-house-wash.webp', alt: 'Before and after: brick steps and concrete walk cleaned in the Triangle' },
         { src: '/gallery-images/driveway-wash-v2.webp', alt: 'Concrete cleaning before and after on a driveway in the Triangle area' },
         { src: '/step-images/concrete.webp', alt: 'Clean concrete after professional pressure washing - Cary NC' },
         { src: '/step-images/sidewalk.webp', alt: 'Clean walkway and patio results - Wake County NC' },
