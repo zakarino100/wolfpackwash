@@ -15,7 +15,7 @@ const cards: Record<string, { href: string; body: string; image: string }> = {
   "Roof Washing": {
     href: "/roof-washing",
     body: "Safely remove algae, black streaks, and lichen from your roof with soft washing - protecting your shingles and extending roof life.",
-    image: "/service-images/roof-washing.webp",
+    image: "/service-images/roof-washing-treated.webp",
   },
   "Window Cleaning": {
     href: "/window-cleaning",
@@ -30,7 +30,7 @@ const cards: Record<string, { href: string; body: string; image: string }> = {
   "Fence & Deck Cleaning": {
     href: "/fence-deck-cleaning",
     body: "Restore both surfaces in a single visit - removing mold, mildew, and weathered buildup so your outdoor space looks sharp again.",
-    image: "/service-images/fence-deck-cleaning.webp",
+    image: "/images/services/staining/STAIN-GAL-3.webp",
   },
   "Concrete Cleaning": {
     href: "/concrete-pressure-washing",

@@ -27,8 +27,8 @@ function CityTicker() {
     return () => clearInterval(timer);
   }, []);
   return (
-    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.32em] sm:text-sm">
-      <span className="text-white/70">Serving</span>
+    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.32em] [text-shadow:0_1px_10px_rgba(7,17,27,0.7)] sm:text-sm">
+      <span className="text-white/85">Serving</span>
       <span className="relative inline-flex h-[1.3em] w-[190px] overflow-hidden align-bottom">
         <AnimatePresence mode="wait">
           <motion.span
@@ -37,7 +37,7 @@ function CityTicker() {
             animate={{ opacity: 1, y: "0%" }}
             exit={{ opacity: 0, y: "-60%" }}
             transition={{ duration: 0.32, ease: "easeInOut" }}
-            className="absolute bottom-0 left-0 whitespace-nowrap text-[var(--accent)]"
+            className="absolute bottom-0 left-0 whitespace-nowrap font-bold text-white"
           >
             {cities[index]}
           </motion.span>
@@ -109,9 +109,9 @@ export function Hero() {
   const showVideo = useShowVideo();
   return (
     <section className="relative isolate overflow-hidden bg-[#07111b] text-white">
-      {/* Hero background: a light poster image loads first; the video only loads on larger screens. */}
+      {/* Hero background: a bright home photo on phones (and while the video loads); the video only loads on larger screens. */}
       <Image
-        src="/hero-images/hero-video-poster.webp"
+        src="/generated/wpw-hero-home-clean-premium.jpg"
         alt=""
         fill
         priority
@@ -131,7 +131,7 @@ export function Hero() {
           <source src="/hero-video.mp4" type="video/mp4" />
         </video>
       )}
-      <div className="absolute inset-0 bg-[#07111b]/55 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#07111b]/72 lg:via-[#07111b]/30 lg:to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#07111b]/70 via-[#07111b]/40 to-[#07111b]/15 lg:bg-gradient-to-r lg:from-[#07111b]/72 lg:via-[#07111b]/30 lg:to-transparent" />
 
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 px-4 pb-14 pt-24 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:px-8 lg:pb-20 lg:pt-28">
         {/* Left: copy + funnel */}

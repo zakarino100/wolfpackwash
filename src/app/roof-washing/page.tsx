@@ -12,7 +12,7 @@ export default function Page() {
       title={pageContent.roofWashing.title}
       description={pageContent.roofWashing.description}
       sourcePage="/roof-washing"
-      image="/hero-images/roof-washing.webp"
+      image="/hero-images/roof-washing-clean-crop.webp"
       bullets={[
         'Those dark streaks on your roof are caused by Gloeocapsa magma - an algae species that feeds on the limestone filler in asphalt shingles, accelerating granule loss and shortening roof life.',
         'Pressure washing a roof is too aggressive and can void shingle warranties. We use soft washing - low pressure with a professional-grade algaecide solution - to safely remove staining without damage.',
@@ -28,7 +28,7 @@ export default function Page() {
         {
           title: 'We soft wash it the safe way',
           body: 'We apply a professional roof-safe treatment that kills algae and organic growth without blasting granules off the shingles or voiding the roof warranty with high pressure.',
-          image: '/step-images/roof-wash.webp',
+          image: '/service-images/roof-washing-treated.webp',
         },
         {
           title: 'The roof looks newer and lasts longer',
@@ -37,7 +37,6 @@ export default function Page() {
         },
       ]}
       gallery={[
-        { src: '/step-images/roof-wash.webp', alt: 'Soft washing a roof to kill algae and lichen - Triangle NC' },
       ]}
       faqs={[
         {

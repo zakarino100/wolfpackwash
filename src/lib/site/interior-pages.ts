@@ -342,7 +342,7 @@ export const interiorPages = {
       "Licensed and insured, and careful with your walls, floors and doorways.",
     ],
     steps: [
-      { title: "Send a photo or book a walkthrough", body: "You get your quote before we come.", image: img("junk-removal", "JUNK-STEP-1.png") },
+      { title: "Send a photo or book a walkthrough", body: "You get your quote before we come.", image: img("junk-removal", "JUNK-GAL-1.png") },
       { title: "We lift, load and haul", body: "Everything you point to, from anywhere on the property.", image: img("junk-removal", "JUNK-STEP-2.png") },
       { title: "We sweep up and you check", body: "You pay once the space is clear.", image: img("junk-removal", "JUNK-STEP-3.png") },
     ],
@@ -459,6 +459,8 @@ export const interiorGalleries = {
     "Deck stairs and railing stained dark brown, Holly Springs NC",
     "Weathered fence next to a freshly stained section",
   ]),
+  // The first photo is a "before" garage, so it's used as step 1 ("send a photo") and left
+  // out of the results gallery.
   "junk-removal": gallery("junk-removal", "JUNK", [
     "Cluttered garage before a junk removal in Raleigh NC",
     "A garage emptied and swept clean",
@@ -466,7 +468,7 @@ export const interiorGalleries = {
     "Backyard cleared of debris, Apex NC",
     "Spare bedroom after an estate cleanout, Holly Springs NC",
     "Box truck loaded with furniture for haul-away",
-  ]),
+  ]).slice(1),
   "window-replacement": gallery("window-replacement", "WIN", [
     "Brick home with all-new white vinyl windows, Raleigh NC",
     "Old wood window with fogged glass before replacement",
