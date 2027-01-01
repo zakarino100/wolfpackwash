@@ -23,7 +23,7 @@ const cities = [
 function CityTicker() {
   const [index, setIndex] = useState(0);
   useEffect(() => {
-    const timer = setInterval(() => setIndex((i) => (i + 1) % cities.length), 1800);
+    const timer = setInterval(() => setIndex((i) => (i + 1) % cities.length), 2800);
     return () => clearInterval(timer);
   }, []);
   return (
@@ -93,6 +93,13 @@ function ServicePicker() {
   );
 }
 
+/**
+ * The background video (weathered siding being sprayed) reads dark behind the headline, so the
+ * bright home photo shows on every screen for now. Set to true to bring the video back on
+ * tablet and desktop.
+ */
+const HERO_VIDEO_ENABLED = false;
+
 /** True on tablet and desktop screens when the visitor has not asked for less motion or data. */
 function useShowVideo() {
   const [show, setShow] = useState(false);
@@ -100,7 +107,7 @@ function useShowVideo() {
     const wide = window.matchMedia("(min-width: 768px)").matches;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    setShow(wide && !calm && !conn?.saveData);
+    setShow(HERO_VIDEO_ENABLED && wide && !calm && !conn?.saveData);
   }, []);
   return show;
 }
@@ -131,7 +138,7 @@ export function Hero() {
           <source src="/hero-video.mp4" type="video/mp4" />
         </video>
       )}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#07111b]/70 via-[#07111b]/40 to-[#07111b]/15 lg:bg-gradient-to-r lg:from-[#07111b]/72 lg:via-[#07111b]/30 lg:to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#07111b]/60 via-[#07111b]/30 to-transparent lg:bg-gradient-to-r lg:from-[#07111b]/70 lg:via-[#07111b]/25 lg:to-transparent" />
 
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 px-4 pb-14 pt-24 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:px-8 lg:pb-20 lg:pt-28">
         {/* Left: copy + funnel */}
@@ -142,10 +149,10 @@ export function Hero() {
           className="max-w-2xl"
         >
           <CityTicker />
-          <h1 className="mt-4 text-5xl font-semibold leading-[1.05] text-white sm:text-6xl lg:text-[4.25rem]">
+          <h1 className="mt-4 text-5xl font-semibold leading-[1.05] text-white [text-shadow:0_2px_18px_rgba(7,17,27,0.55)] sm:text-6xl lg:text-[4.25rem]">
             The Triangle&apos;s Most Trusted Home Services.
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-7 text-white/85">
+          <p className="mt-5 max-w-xl text-lg leading-7 text-white/90 [text-shadow:0_1px_10px_rgba(7,17,27,0.7)]">
             House washing, windows, gutters, concrete, and lighting — done right, every time.
             Pick your service and get a same-day quote.
           </p>
