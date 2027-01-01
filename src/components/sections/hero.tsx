@@ -60,8 +60,8 @@ function ServicePicker() {
   const [service, setService] = useState<string>("");
 
   return (
-    <div className="w-full max-w-md rounded-2xl border border-[var(--hairline)] bg-[var(--card-strong)] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.18)] themed-card">
-      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.24em] text-[var(--accent)]">
+    <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#07111b]/85 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.25)] backdrop-blur-md">
+      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#FF6B70]">
         How can we help?
       </p>
       <div className="flex flex-col gap-2.5 sm:flex-row">
@@ -86,7 +86,7 @@ function ServicePicker() {
           Get My Free Quote
         </button>
       </div>
-      <p className="mt-2.5 text-xs text-[var(--ink-faint)]">
+      <p className="mt-2.5 text-xs text-white/70">
         No pushy sales. Same-day response with pricing and the next open date.
       </p>
     </div>
